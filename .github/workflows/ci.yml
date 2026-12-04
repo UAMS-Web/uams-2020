@@ -373,9 +373,26 @@ jobs:
           git ls-files -z '*.php' ':!:vendor/**' ':!:tests/**' |
             xargs -0 -n1 php -l > /dev/null
 
+  # Runs the pull request's changed test files under tests/Unit against the base branch's source
+  # and writes a per-file report to the job summary (UAMS-Web/uams-2020#879). It reports and never
+  # gates: it fails only when the comparison could not run. No `if:`: on a push it reports nothing
+  # to compare and succeeds. `fetch-depth: 0` makes the base branch present. Unit only, because the
+  # integration suite needs a WordPress core tree and a test database the runner does not have.
+  changed-tests:
+    name: Changed tests against base
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Changed tests against base
+        run: node .claude/skills/pest-testing/scripts/changed-tests-against-base.mjs --tests tests/Unit
+
   ci:
     name: CI
-    needs: [composer-validate, synced-files, no-emoji, decision-log, aggregate-needs, pint, rector, phpstan, mutate, pest, lint-floor]
+    needs: [composer-validate, synced-files, no-emoji, decision-log, aggregate-needs, pint, rector, phpstan, mutate, pest, lint-floor, changed-tests]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
