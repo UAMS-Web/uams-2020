@@ -64,6 +64,10 @@ jobs:
       # Fails, naming the file, when a synced rule or skill was edited by hand.
       - run: node .claude/skills/synced-files/scripts/check-synced-files.mjs
 
+      # Fails, naming the file, when a locked uams-web/patches-* package declares a patch that
+      # patches.lock.json does not record, so composer-patches would not apply it.
+      - run: node .claude/skills/upstream-patch-lifecycle/scripts/check-registered-patches.mjs
+
   no-emoji:
     name: No emoji in durable records
     runs-on: ubuntu-latest
