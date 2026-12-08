@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore Lyte UAMS UAMSWP -->
 
-Written against v1.10.2.
-
 - [No UAMS blocks, settings or options appear](#no-uams-blocks-settings-or-options-appear)
 - [The UAMS News block is not in the inserter](#the-uams-news-block-is-not-in-the-inserter)
 - [The UAMS iFrame block shows no fields](#the-uams-iframe-block-shows-no-fields)

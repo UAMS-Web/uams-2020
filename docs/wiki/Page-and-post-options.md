@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore landingpage UAMS -->
 
-Written against v1.10.2.
-
 The theme adds these panels to the editor. Which panel appears depends on whether the item is a page or a post, and on the [page template](Page-templates.md).
 
 ## Header Options (pages)
