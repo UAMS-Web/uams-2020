@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore UAMS -->
 
-Written against v1.10.2.
-
 Choose a template in the page editor's **Template** setting. The theme adds these to the Genesis defaults.
 
 | Template | File | What it does |

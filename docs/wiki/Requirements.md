@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore Lyte maskfield UAMS UAMSWP -->
 
-Written against v1.10.2.
-
 UAMS 2020 is a child theme of the Genesis framework. It needs the following before it works as documented in this wiki.
 
 ## WordPress and PHP

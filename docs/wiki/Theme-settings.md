@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore Multisite UAMS -->
 
-Written against v1.10.2.
-
 The theme adds one settings page to the dashboard, **UAMS Settings**, for everything that applies to the whole site. Only users who can manage options (administrators) see it. It holds three groups of fields: **Theme Settings**, **Phone** and **Tag Manager**.
 
 ## Theme Settings

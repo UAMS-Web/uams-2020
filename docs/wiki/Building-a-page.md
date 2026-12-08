@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore UAMS -->
 
-Written against v1.10.2.
-
 At the end of this guide a page has a template, a header and its content, built either from UAMS blocks in the editor or from modules.
 
 1. **Create the page** in the dashboard under **Pages**, **Add New**, and give it a title.

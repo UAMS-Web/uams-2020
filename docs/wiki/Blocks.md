@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore lightbox livewhale uams uamswp -->
 
-Written against v1.10.2.
-
 The theme registers its blocks through Advanced Custom Fields PRO, so they exist only while that plugin is active. Every block has the `uams` keyword: type `uams` in the block inserter to list them all. Each block accepts an HTML anchor.
 
 ## The blocks
