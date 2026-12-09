@@ -78,7 +78,7 @@ if (! isset($geo) || $geo_regions === []) {
 }
 if (is_admin() && ! empty($geo) && $geo_regions !== []) {
     $geo_display = true;
-    echo ucwords(uamswp_field_text($geo)).' region(s): '.implode(', ', array_map(uamswp_field_text(...), $geo_regions)).'<hr>';
+    echo esc_html(ucwords(uamswp_field_text($geo))).' region(s): '.esc_html(implode(', ', array_map(uamswp_field_text(...), $geo_regions))).'<hr>';
 }
 if ($geo_display) {
 
@@ -86,11 +86,11 @@ if ($geo_display) {
         $row_count = count($post_tiles_rows);
 
         ?>
-<section class="uams-module stacked-image-text post-category-tiles<?php echo $className; ?> <?php echo $background_color; ?>" id="<?php echo $id; ?>" aria-label="<?php echo $heading; ?>">
+<section class="uams-module stacked-image-text post-category-tiles<?php echo esc_attr($className); ?> <?php echo esc_attr($background_color); ?>" id="<?php echo esc_attr($id); ?>" aria-label="<?php echo esc_attr($heading); ?>">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12<?php echo $hide_heading ? ' sr-only' : ''; ?>">
-                <h2 class="module-title"><span class="title"><?php echo $heading; ?></span></h2>
+                <h2 class="module-title"><span class="title"><?php echo esc_html($heading); ?></span></h2>
             </div>
             <?php
                         // @pest-mutate-ignore: DecrementInteger,IncrementInteger
@@ -164,7 +164,7 @@ if ($geo_display) {
                     <div class="card-body">
                         
                         <h3 class="card-title h5">
-                            <span class="supertitle"><a href="<?php echo get_category_link($category_id); ?>" aria-label="Full list of <?php echo $category_name; ?> stories" data-moduletitle="<?php echo $heading; ?>" data-categorytitle="<?php echo $category_name; ?>"><?php echo $category_name; ?></a>:</span>
+                            <span class="supertitle"><a href="<?php echo esc_url(get_category_link($category_id)); ?>" aria-label="Full list of <?php echo esc_attr($category_name); ?> stories" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($category_name); ?></a>:</span>
                             <?php the_title(); ?>
                         </h3>
                         <p class="card-text"><?php
@@ -173,16 +173,16 @@ if ($geo_display) {
                                         $regex = "@(https?://([-\w\.]+[-\w])+(:\d+)?(/([\w/_\.#-]*(\?\S+)?[^\.\s])?)?)@";
                                         // preg_replace() returns null only when PCRE itself fails, which this pattern cannot do on stripped text, so dropping the cast changes no output.
                                         // @pest-mutate-ignore: RemoveStringCast
-                                        echo mb_strimwidth((string) preg_replace($regex, ' ', $content), 0, 176, ' ...');
+                                        echo esc_html(mb_strimwidth((string) preg_replace($regex, ' ', $content), 0, 176, ' ...'));
                                         // echo wp_trim_words((preg_replace($regex, ' ', $content)), 25, ' ...'); // Option for words, instead of characters
                                     } else {
-                                        echo mb_strimwidth(get_the_excerpt(), 0, 176, ' ...');
+                                        echo wp_kses_post(mb_strimwidth(get_the_excerpt(), 0, 176, ' ...'));
                                         // echo wp_trim_words(get_the_excerpt(), 25, ' ...');  // Words instead of character
                                     }
                         ?></p>
                         <div class="cta-container">
-                            <a class="btn btn-primary" href="<?php the_permalink(); ?>" aria-label="Read <?php the_title(); ?>" data-moduletitle="<?php echo $heading; ?>" data-categorytitle="<?php echo $category_name; ?>"><?php echo $post_button_text; ?></a>
-                            <a class="btn btn-outline-primary" href="<?php echo get_category_link($category_id); ?>" aria-label="Full list of <?php echo $category_name; ?> stories" data-moduletitle="<?php echo $heading; ?>" data-categorytitle="<?php echo $category_name; ?>"><?php echo $cat_button_text; ?></a>
+                            <a class="btn btn-primary" href="<?php the_permalink(); ?>" aria-label="Read <?php echo esc_attr(get_the_title()); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($post_button_text); ?></a>
+                            <a class="btn btn-outline-primary" href="<?php echo esc_url(get_category_link($category_id)); ?>" aria-label="Full list of <?php echo esc_attr($category_name); ?> stories" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($cat_button_text); ?></a>
                         </div>
                         
                     </div>

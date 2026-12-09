@@ -222,10 +222,10 @@ it('prints the escaped target on the more link only when the link has one', func
     $case = $blockCasesByLabel[$name][$name === 'gallery' ? 'gallery-3-none' : 'more'];
     $case['fields'][$name.'_more_button_url']['target'] = $target;
     $actual = BlockTemplateScenario::render($case);
-    Assert::assertSame(1, preg_match('/<a [^\n]*?class="btn btn-[a-z-]+"[^\n]*?>'.$name.'_more_button_text/', $actual['html'], $matches), 'The more link was not rendered.');
+    Assert::assertSame(1, preg_match('/<a [^\n]*?class="btn btn-[a-z-]+"[^\n]*?>HTML\('.$name.'_more_button_text/', $actual['html'], $matches), 'The more link was not rendered.');
     Assert::assertSame($printed, str_contains($matches[0], ' target="ATTR('.$target.')"'));
     Assert::assertSame($printed, str_contains($matches[0], ' target='));
-    Assert::assertStringEndsWith(($printed ? ' target="ATTR('.$target.')"' : '"').'>'.$name.'_more_button_text', $matches[0]);
+    Assert::assertStringEndsWith(($printed ? ' target="ATTR('.$target.')"' : '"').'>HTML('.$name.'_more_button_text', $matches[0]);
 })->with([
     ['gallery', '_blank', true],
     ['gallery', '', false],
@@ -237,10 +237,154 @@ it('keeps a blank more-link URL when the stored stacked link is false', function
     $case = $blockCasesByLabel['stacked']['more'];
     $case['fields']['stacked_more_button_url'] = false;
     $actual = BlockTemplateScenario::render($case);
-    Assert::assertStringContainsString('href="" class="btn btn-outline-primary"', $actual['html']);
-    Assert::assertSame(1, preg_match('/<a [^\n]*?class="btn btn-outline-[a-z]+"[^\n]*?>stacked_more_button_text/', $actual['html'], $matches), 'The more link was not rendered.');
+    Assert::assertStringContainsString('href="URL()" class="btn btn-outline-primary"', $actual['html']);
+    Assert::assertSame(1, preg_match('/<a [^\n]*?class="btn btn-outline-[a-z]+"[^\n]*?>HTML\(stacked_more_button_text/', $actual['html'], $matches), 'The more link was not rendered.');
     Assert::assertStringNotContainsString(' target=', $matches[0]);
-    Assert::assertStringEndsWith('">stacked_more_button_text', $matches[0]);
+    Assert::assertStringEndsWith('">HTML(stacked_more_button_text', $matches[0]);
+});
+
+/**
+ * Every template in blocks/, keyed by its fixture name: the fifteen that lib/blocks.php
+ * registers through acf_register_block_type, and the three it does not (the second link
+ * list is referenced nowhere; both category tiles still render through lib/modules.php).
+ * The coverage test below checks this list against the pinned registration payload.
+ */
+$blockSinkCases = [
+    ['link-list', 'fields', [
+        'class="uams-module link-list link-list-layout-splitATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(link-list-block-7)" aria-label="ATTR(link_list_heading <&")"',
+        '<span class="title">HTML(link_list_heading <&")</span>',
+        '<p class="note">HTML(link_list_description <&")</p>',
+        'href="URL(https://example.test/go?x="<&)" target="ATTR(_blank)" aria-label="ATTR(link_list_section_description <&")" data-moduletitle="ATTR(link_list_heading <&")">HTML(link_list_section_title <&")</a>',
+        '<p>HTML(link_list_section_body <&")</p>',
+    ]],
+    ['action-bar', 'fields', [
+        'class="uams-module action-barATTR( custom class alignwide) count-3 ATTR(bg-white)" id="ATTR(action-bar-block-7)" aria-label="ATTR(action_bar_heading <&")"',
+        '<h2 class="sr-only">HTML(action_bar_heading <&")</h2>',
+        '<h3 class="h5" data-moduletitle="ATTR(action_bar_heading <&")">HTML(action_bar_section_heading <&")</h3>',
+        '<p>HTML(action_bar_section_body <&")</p>',
+        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(action_bar_section_button_description <&")" target="ATTR(_blank)" data-moduletitle="ATTR(action_bar_heading <&")" data-itemtitle="ATTR(action_bar_section_heading <&")">HTML(action_bar_section_button_text <&")</a>',
+    ]],
+    ['call-out', 'fields', [
+        'class="uams-module extra-padding call-outATTR( custom class alignwide) ATTR(bg-white) bg-image" id="ATTR(call-out-block-7)" aria-label="ATTR(call_out_heading <&")"',
+        '<h2>HTML(call_out_heading <&")</h2>',
+        '<p>POST(call_out_body <&")</p>',
+    ]],
+    ['content', 'fields', [
+        'class="uams-module content-blockATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(content-block-7)" aria-label="ATTR(content_heading <&")"',
+        '<span class="title">HTML(content_heading <&")</span>',
+        '<div class="module-body">POST(content_content <&")</div>',
+    ]],
+    ['counter', 'fields', [
+        'class="uams-module link-list counter-list link-list-layout-splitATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(link-list-block-7)" aria-label="ATTR(counter_list_heading <&")"',
+        '<span class="title">HTML(counter_list_heading <&")</span>',
+        '<p class="note">POST(counter_list_description <&")</p>',
+        'data-unit-singular="ATTR(counter_list_section_unit <&")" data-unit-plural="ATTR(counter_list_section_units <&")" id="item-ATTR(link-list-block-7-row-1)"',
+        '<h3 class="h5">HTML(counter_list_section_title <&")</h3>',
+        '<span class="append">HTML(counter_list_section_units <&")</span>',
+    ]],
+    ['hero', 'fields', [
+        'class="hero carousel ATTR(uams-hero-block custom class alignwide) slide multiple-slides" id="carousel-ATTR(hero-block-7)"',
+        'alt="ATTR(hero_image_alt_text <&")"',
+        '<h2>HTML(hero_heading <&")</h2>',
+        '<p>POST(hero_body <&")</p>',
+        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(hero_button_description <&")" target="ATTR(_blank)" data-itemtitle="ATTR(hero_heading <&")">HTML(hero_button_text <&")</a>',
+    ]],
+    ['image-side-by-side', 'fields', [
+        'class="uams-module no-padding side-by-side ATTR(uams-side-by-side-block custom class alignwide) image-on-ATTR(right) image-background-ATTR(top) ATTR(bg-white)" id="side-by-side-ATTR(CLASS(image-side-block-7))" aria-label="ATTR(side_heading <&")"',
+        'aria-label="ATTR(Override <&)" role="img"',
+        '<h2 class="h3">HTML(side_heading <&")</h2>',
+        '<p>HTML(side_layout_link_text <&")</p>',
+        '<a href="URL(https://example.test/go?x="<&)" aria-label="ATTR(List description)" data-moduletitle="ATTR(side_heading <&")">',
+        '<a class="btn btn-primary" href="URL(https://example.test/go?x="<&)" aria-label="ATTR(CTA description)" target="ATTR(_blank)" data-moduletitle="ATTR(side_heading <&")">HTML(CTA <&)</a>',
+    ]],
+    ['livewhale', 'fields', [
+        'class="uams-module link-list link-list-layout-split livewhaleATTR( custom class alignwide) ATTR(bg-white)" id="0" aria-label="ATTR(livewhale_heading <&")"',
+        '<span class="title">HTML(livewhale_heading <&")</span>',
+        'data-options="id=0&format=html"',
+    ]],
+    ['news', 'fields', [
+        'news_title="ATTR(TEXT(news_title <&))"',
+        'category="ATTR(TEXT(news_category <&))"',
+        'advanced_cat="ATTR(TEXT(news_advanced_cat <&))"',
+        'style="ATTR(bg-white alignwide)"',
+        'news_position="ATTR(news_position <&")"',
+    ]],
+    ['section', 'fields', [
+        'class="ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)" id="ATTR(uams-section-block-7)" aria-label="ATTR(section_heading <&")"',
+        '<span class="title">HTML(section_heading <&")</span>',
+    ]],
+    ['iframe', 'fields', [
+        'class="ATTR(uams-module uams-iframe custom class alignwide)" id="ATTR(uams-iframe-block-7)"',
+        'src="URL(https://example.test/embed)"',
+        'title="ATTR(iframe_title <&")"',
+        'height:ATTR(410)px',
+        'sandbox="ATTR(allow-forms)"',
+    ]],
+    ['link-list-2', 'fields', [
+        'class="uams-module link-listATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(link-list-block-7)" aria-label="ATTR(link_list_heading <&")"',
+        '<span class="title">HTML(link_list_heading <&")</span>',
+        '<p class="note">HTML(link_list_description <&")</p>',
+        'href="URL(https://example.test/go?x="<&)" target="ATTR(_blank)" aria-label="ATTR(link_list_section_description <&")">HTML(link_list_section_title <&")</a>',
+        '<p>HTML(link_list_section_body <&")</p>',
+    ]],
+    ['link-list-2', 'toggle-link_list_icons', [
+        'class="ATTR(link_list_section_icon <&") fa-stack-1x fa-inverse"',
+    ]],
+    ['post-category-tiles', 'fields', [
+        'class="uams-module stacked-image-text post-category-tilesATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(stacked-image-text-block-7)" aria-label="ATTR(post_tiles_heading <&")"',
+        '<span class="title">HTML(post_tiles_heading <&")</span>',
+        'href="URL(category:71)" aria-label="Full list of ATTR(Category & <name>) stories" data-moduletitle="ATTR(post_tiles_heading <&")" data-categorytitle="ATTR(Category & <name>)">HTML(Category & <name>)</a>',
+        '<p class="card-text">HTML(STRIPPED(',
+        'aria-label="Read ATTR(Post <title> &)" data-moduletitle="ATTR(post_tiles_heading <&")" data-categorytitle="ATTR(Category & <name>)">HTML(post_tiles_section_post_button_text <&")</a>',
+        '>HTML(post_tiles_section_category_button_text <&")</a>',
+    ]],
+    ['post-category-tile', 'fields', [
+        'class="uams-module post-category-tileATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(post-category-tile-block-7)"',
+        '<p>HTML(STRIPPED(',
+        'aria-label="Read ATTR(Post <title> &)"',
+        'href="URL(category:71)" class="btn btn-outline-primary"',
+    ]],
+    ['overlay', 'fields', [
+        'class="uams-module no-padding text-image-overlayATTR( custom class alignwide)" id="ATTR(CLASS(text-image-overlay-block-7))"',
+        'item bg-image item-1 ATTR(auto)"',
+    ]],
+    ['gallery', 'gallery-3-none', [
+        'class="uams-module gallery-blockATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(uams-gallery-block-7)"',
+        'data-target="#modal_0_ATTR(uams-gallery-block-7)"',
+        'id="modal_0_ATTR(uams-gallery-block-7)"',
+        '<p class="lead">HTML(gallery_more_text <&")</p>',
+        '>HTML(gallery_more_button_text <&")</a>',
+    ]],
+    ['stacked', 'more', [
+        '<p class="lead">HTML(stacked_more_text <&")</p>',
+        'href="URL(https://example.test/go?x="<&)" class="btn btn-outline-primary" aria-label="ATTR(stacked_more_button_description <&")" target="ATTR(_blank)">HTML(stacked_more_button_text <&")</a>',
+    ]],
+    ['cta', 'fields', [
+        'class="uams-module cta-bar ATTR( custom class alignwide) ATTR(horizontal) ATTR(bg-white)',
+        '<h2>HTML(cta_bar_heading <&")</h2>',
+        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(cta_bar_button_description <&")" class=" btn btn-primary btn-lg" target="ATTR(_blank)" data-moduletitle="ATTR(cta_bar_heading <&")">HTML(cta_bar_button_text <&")</a>',
+    ]],
+];
+
+it('escapes editor-controlled values at every block sink', function (string $name, string $label, array $needles) use ($blockCasesByLabel): void {
+    $actual = BlockTemplateScenario::render($blockCasesByLabel[$name][$label]);
+    foreach ($needles as $needle) {
+        Assert::assertStringContainsString($needle, $actual['html']);
+    }
+})->with(array_combine(array_map(static fn (array $case): string => $case[0].' / '.$case[1], $blockSinkCases), $blockSinkCases));
+
+it('asserts escaping sinks for every registered block template and the three unregistered ones', function () use ($blockSinkCases, $blockCasesByName): void {
+    $registrations = json_decode(file_get_contents(__DIR__.'/../Fixtures/page-builder-registrations.json'), true, flags: JSON_THROW_ON_ERROR);
+    $registered = array_map(static fn (array $block): string => basename($block['render_template'], '.php'), $registrations['blocks']);
+    sort($registered);
+    $covered = array_values(array_unique(array_column($blockSinkCases, 0)));
+    $unregistered = array_values(array_diff(array_keys($blockCasesByName), $registered));
+    sort($unregistered);
+
+    Assert::assertCount(15, $registered);
+    Assert::assertSame([], array_values(array_diff($registered, $covered)), 'A registered block render template has no escaping sink assertions.');
+    Assert::assertSame(['link-list-2', 'post-category-tile', 'post-category-tiles'], $unregistered);
+    Assert::assertSame([], array_values(array_diff($unregistered, $covered)), 'An unregistered block template has no escaping sink assertions.');
 });
 
 it('keeps empty nested link targets in the printed false arm', function (string $name, string $repeater, string $urlKey) use ($blockBaseCases): void {
@@ -341,7 +485,7 @@ it('prints only text region names in the CTA and tiles geo preview', function (s
     $case['variables'] = array_merge($case['variables'], $variables);
     $case['admin'] = $admin;
     $actual = BlockTemplateScenario::render($case);
-    Assert::assertStringContainsString('Include region(s): AR, <hr>', $actual['html']);
+    Assert::assertStringContainsString('HTML(Include) region(s): HTML(AR, )<hr>', $actual['html']);
 })->with([
     ['cta', 'cta_bar_geo', ['is_preview' => true], false],
     ['post-category-tiles', 'post_tiles_geo', ['is_preview' => false], true],
@@ -369,7 +513,7 @@ it('prints only text region names in the stacked and gallery geo preview', funct
     $case['fields'][$geoKey.'_region'] = ['AR', ['nested']];
     $case['variables']['is_preview'] = true;
     $actual = BlockTemplateScenario::render($case);
-    Assert::assertStringContainsString('Include region(s): AR, <hr>', $actual['html']);
+    Assert::assertStringContainsString('HTML(Include) region(s): HTML(AR, )<hr>', $actual['html']);
 })->with([['stacked', 'stacked_geo'], ['gallery', 'gallery_geo']]);
 
 it('treats a non-numeric module index as the first module in the side-by-side block', function () use ($blockBaseCases): void {
@@ -675,7 +819,7 @@ it('reads a non-numeric category term id as zero in the tile block', function ()
     $case = $blockBaseCases['post-category-tile'];
     $case['fields']['post_tile_category']['term_id'] = '71abc';
     $actual = BlockTemplateScenario::render($case);
-    Assert::assertStringContainsString('href="category:71"', $actual['html']);
+    Assert::assertStringContainsString('href="URL(category:71)"', $actual['html']);
     Assert::assertStringNotContainsString('category:71abc', $actual['html']);
 });
 

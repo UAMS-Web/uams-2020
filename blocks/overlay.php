@@ -69,7 +69,7 @@ if (! isset($geo) || $geo_region === []) {
 }
 if (! empty($is_preview) && ! empty($geo) && $geo_region !== []) {
     $geo_display = true;
-    echo ucwords(uamswp_field_text($geo)).' region(s): '.implode(', ', array_map(uamswp_field_text(...), $geo_region)).'<hr>';
+    echo esc_html(ucwords(uamswp_field_text($geo))).' region(s): '.esc_html(implode(', ', array_map(uamswp_field_text(...), $geo_region))).'<hr>';
 }
 if ($geo_display) {
 
@@ -77,7 +77,7 @@ if ($geo_display) {
         $row_count = count($overlay_rows);
 
         ?>
-<div class="uams-module no-padding text-image-overlay<?php echo $className; ?>" id="<?php echo $id; ?>">
+<div class="uams-module no-padding text-image-overlay<?php echo esc_attr($className); ?>" id="<?php echo esc_attr($id); ?>">
     <div class="container-fluid">
         <div class="row">
 <?php
@@ -100,7 +100,7 @@ if ($geo_display) {
             $image = $overlay_row['overlay_section_image'] ?? null;
 
             ?>
-            <section class="col-12<?php echo $row_count > 1 ? ' col-sm-6' : ''; ?> item bg-image item-<?php echo $index; ?> <?php echo uamswp_field_text($background_color); ?>" aria-label="<?php echo esc_attr(uamswp_field_text($heading)); ?>">
+            <section class="col-12<?php echo $row_count > 1 ? ' col-sm-6' : ''; ?> item bg-image item-<?php echo $index; ?> <?php echo esc_attr(uamswp_field_text($background_color)); ?>" aria-label="<?php echo esc_attr(uamswp_field_text($heading)); ?>">
                 <?php if ($row_count > 1 && function_exists('bis_get_attachment_image')) { // Background styles for two tiles in one row with BIS plugin?>
                 <style>
                     #<?php echo $id; ?> .item-<?php echo $index; ?>:before {

@@ -156,11 +156,11 @@ if (! isset($geo) || $geo_regions === []) {
 }
 if (! empty($is_preview) && ! empty($geo) && $geo_regions !== []) {
     $geo_display = true;
-    echo ucwords(uamswp_field_text($geo)).' region(s): '.implode(', ', array_map(uamswp_field_text(...), $geo_regions)).'<hr>';
+    echo esc_html(ucwords(uamswp_field_text($geo))).' region(s): '.esc_html(implode(', ', array_map(uamswp_field_text(...), $geo_regions))).'<hr>';
 }
 if ($geo_display) {
     ?>
-<section class="uams-module gallery-block<?php echo $className; ?> <?php echo $background_color; ?>" id="<?php echo $id; ?>" aria-label="<?php echo esc_attr($heading); ?>">
+<section class="uams-module gallery-block<?php echo esc_attr($className); ?> <?php echo esc_attr($background_color); ?>" id="<?php echo esc_attr($id); ?>" aria-label="<?php echo esc_attr($heading); ?>">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12<?php echo ($hide_heading && empty($description)) ? ' sr-only' : ''; ?>">
@@ -184,7 +184,7 @@ if ($geo_display) {
                                 ?>
                                 <div class="col-12 col-sm-<?php echo $sm ?> col-md-<?php echo $md ?> col-lg-<?php echo $lg; ?>">
                                         <?php if ($modal) { ?>
-                                            <a href="#" data-toggle="modal" data-target="#modal_<?php echo $i; ?>_<?php echo $id; ?>" aria-label="Show larger version of image <?php echo $i + 1; ?><?php echo $image_alt ? ': '.esc_attr($image_alt) : ''; ?>">
+                                            <a href="#" data-toggle="modal" data-target="#modal_<?php echo $i; ?>_<?php echo esc_attr($id); ?>" aria-label="Show larger version of image <?php echo $i + 1; ?><?php echo $image_alt ? ': '.esc_attr($image_alt) : ''; ?>">
                                         <?php } // endif?>
                                         <picture>
                                             <?php if (function_exists('bis_get_attachment_image')) { ?>  
@@ -303,7 +303,7 @@ if ($geo_display) {
                                     <?php } // endif?>
                                 </div>
                                 <?php if ($modal) { ?>
-                                    <div class="modal fade" id="modal_<?php echo $i; ?>_<?php echo $id; ?>" tabindex="-1" role="dialog" aria-label="Larger version of image <?php echo $i + 1; ?><?php echo $image_alt ? ': '.esc_attr($image_alt) : ''; ?>" aria-hidden="true">
+                                    <div class="modal fade" id="modal_<?php echo $i; ?>_<?php echo esc_attr($id); ?>" tabindex="-1" role="dialog" aria-label="Larger version of image <?php echo $i + 1; ?><?php echo $image_alt ? ': '.esc_attr($image_alt) : ''; ?>" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
@@ -343,9 +343,9 @@ if ($geo_display) {
             </div>
             <?php if ($more) { ?>
                 <div class="col-12 more">
-                    <p class="lead"><?php echo $more_text; ?></p>
+                    <p class="lead"><?php echo esc_html($more_text); ?></p>
                     <div class="cta-container">
-                        <a href="<?php echo esc_url(uamswp_field_text($more_button_link['url'] ?? null)); ?>" class="btn btn-<?php echo $more_button_color; ?>" aria-label="<?php echo esc_attr($more_button_description); ?>"<?php echo $more_button_target ? ' target="'.esc_attr($more_button_target).'"' : ''; ?>><?php echo $more_button_text; ?></a>
+                        <a href="<?php echo esc_url(uamswp_field_text($more_button_link['url'] ?? null)); ?>" class="btn btn-<?php echo $more_button_color; ?>" aria-label="<?php echo esc_attr($more_button_description); ?>"<?php echo $more_button_target ? ' target="'.esc_attr($more_button_target).'"' : ''; ?>><?php echo esc_html($more_button_text); ?></a>
                     </div>
                 </div>
             <?php } // endif?>

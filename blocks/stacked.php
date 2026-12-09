@@ -119,7 +119,7 @@ if (! isset($geo) || $geo_regions === []) {
 }
 if (! empty($is_preview) && ! empty($geo) && $geo_regions !== []) {
     $geo_display = true;
-    echo ucwords(uamswp_field_text($geo)).' region(s): '.implode(', ', array_map(uamswp_field_text(...), $geo_regions)).'<hr>';
+    echo esc_html(ucwords(uamswp_field_text($geo))).' region(s): '.esc_html(implode(', ', array_map(uamswp_field_text(...), $geo_regions))).'<hr>';
 }
 if ($geo_display) {
 
@@ -190,9 +190,9 @@ if ($geo_display) {
             </div>
             <?php if ($more) { ?>
                 <div class="col-12 more">
-                    <p class="lead"><?php echo $more_text; ?></p>
+                    <p class="lead"><?php echo esc_html($more_text); ?></p>
                     <div class="cta-container">
-                        <a href="<?php echo uamswp_field_text($more_button_link['url'] ?? null); ?>" class="btn btn-outline-<?php echo $more_button_color; ?>" aria-label="<?php echo $more_button_description; ?>"<?php echo $more_button_target ? ' target="'.esc_attr($more_button_target).'"' : ''; ?>><?php echo $more_button_text; ?></a>
+                        <a href="<?php echo esc_url(uamswp_field_text($more_button_link['url'] ?? null)); ?>" class="btn btn-outline-<?php echo $more_button_color; ?>" aria-label="<?php echo esc_attr($more_button_description); ?>"<?php echo $more_button_target ? ' target="'.esc_attr($more_button_target).'"' : ''; ?>><?php echo esc_html($more_button_text); ?></a>
                     </div>
                 </div>
             <?php } // endif?>

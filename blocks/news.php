@@ -136,7 +136,7 @@ if (! isset($geo) || $geo_region === []) {
 
 if (! empty($is_preview) && ! empty($geo) && $geo_region !== []) {
     $geo_display = true;
-    echo ucwords(uamswp_field_text($geo)).' region(s): '.implode(', ', array_map(uamswp_field_text(...), $geo_region)).'<hr>';
+    echo esc_html(ucwords(uamswp_field_text($geo))).' region(s): '.esc_html(implode(', ', array_map(uamswp_field_text(...), $geo_region))).'<hr>';
 }
 
 // Sanitize editor-controlled values before they are concatenated into the shortcode string.
