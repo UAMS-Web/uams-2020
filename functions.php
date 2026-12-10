@@ -416,6 +416,35 @@ function uamswp_field_text($value): string
 }
 
 /**
+ * Builds a link's accessible name so that it contains the link's visible text.
+ *
+ * WCAG 2.1 SC 2.5.3 (Label in Name) requires the accessible name of a control with
+ * visible text to contain that text, and an `aria-label` replaces the text inside a link
+ * rather than adding to it. A description that already contains the visible text
+ * (compared case-insensitively) is returned unchanged; an empty one gives the visible
+ * text alone; any other is prefixed with the visible text and a colon.
+ *
+ * @param  string  $text  The link's visible text.
+ * @param  string  $description  The longer description an editor gave the link.
+ */
+function uamswp_label_in_name(string $text, string $description): string
+{
+    $text = trim($text);
+    $description = trim($description);
+
+    // Nothing to add, or nothing to keep: one of the two is the whole name. An empty $text is
+    // found at offset 0 of any description, so it takes the second branch too.
+    if ($description === '') {
+        return $text;
+    }
+    if (mb_stripos($description, $text) !== false) {
+        return $description;
+    }
+
+    return $text.': '.$description;
+}
+
+/**
  * Narrows a value read from ACF or WordPress to an array.
  *
  * A value that is not an array becomes an empty array.

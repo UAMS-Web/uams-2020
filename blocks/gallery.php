@@ -345,7 +345,7 @@ if ($geo_display) {
                 <div class="col-12 more">
                     <p class="lead"><?php echo esc_html($more_text); ?></p>
                     <div class="cta-container">
-                        <a href="<?php echo esc_url(uamswp_field_text($more_button_link['url'] ?? null)); ?>" class="btn btn-<?php echo $more_button_color; ?>" aria-label="<?php echo esc_attr($more_button_description); ?>"<?php echo $more_button_target ? ' target="'.esc_attr($more_button_target).'"' : ''; ?>><?php echo esc_html($more_button_text); ?></a>
+                        <a href="<?php echo esc_url(uamswp_field_text($more_button_link['url'] ?? null)); ?>" class="btn btn-<?php echo $more_button_color; ?>" aria-label="<?php echo esc_attr(uamswp_label_in_name($more_button_text, $more_button_description)); ?>"<?php echo $more_button_target ? ' target="'.esc_attr($more_button_target).'"' : ''; ?>><?php echo esc_html($more_button_text); ?></a>
                     </div>
                 </div>
             <?php } // endif?>

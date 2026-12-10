@@ -324,6 +324,21 @@ it('narrows an ACF or WordPress value to text', function ($value, string $expect
     'stringable' => [new OptionString('from object'), 'from object'],
 ]);
 
+it('builds an accessible name that contains the visible link text', function (string $text, string $description, string $expected): void {
+    expect(uamswp_label_in_name($text, $description))->toBe($expected);
+})->with([
+    'description without the text' => ['Learn more', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    'description starting with the text' => ['Learn more', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    'text inside the description' => ['Apply', 'How to apply for the program', 'How to apply for the program'],
+    'text in another case' => ['LEARN MORE', 'learn more about ABC', 'learn more about ABC'],
+    'multibyte case' => ['Café', 'Our CAFÉ menu', 'Our CAFÉ menu'],
+    'empty description' => ['Learn more', '', 'Learn more'],
+    'blank description' => ['Learn more', '   ', 'Learn more'],
+    'empty text' => ['', 'ABC Department overview', 'ABC Department overview'],
+    'both empty' => ['', '', ''],
+    'surrounding space' => ['  Learn more ', ' ABC overview ', 'Learn more: ABC overview'],
+]);
+
 it('narrows an ACF or WordPress value to an array', function ($value, array $expected): void {
     expect(uamswp_field_array($value))->toBe($expected);
 })->with([
