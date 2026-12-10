@@ -432,11 +432,12 @@ function uamswp_label_in_name(string $text, string $description): string
     $text = trim($text);
     $description = trim($description);
 
-    // Nothing to add, or nothing to keep: one of the two is the whole name.
+    // Nothing to add, or nothing to keep: one of the two is the whole name. An empty $text is
+    // found at offset 0 of any description, so it takes the second branch too.
     if ($description === '') {
         return $text;
     }
-    if ($text === '' || mb_stripos($description, $text) !== false) {
+    if (mb_stripos($description, $text) !== false) {
         return $description;
     }
 
