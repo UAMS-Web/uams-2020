@@ -143,7 +143,7 @@ if (empty($image_alt)) {
 $image_postion = uamswp_field_text($image_postion);
 $background_color = uamswp_field_text($background_color);
 $cta_target = $cta_target ? ' target="'.esc_attr($cta_target).'"' : '';
-$cta_desc = $cta_desc ? ' aria-label="'.esc_attr($cta_desc).'"' : '';
+$cta_desc = $cta_desc ? ' aria-label="'.esc_attr(uamswp_label_in_name($cta_text, $cta_desc)).'"' : '';
 $cta_link = $cta_link ? '<a class="btn btn-primary" href="'.esc_url($cta_link).'"'.$cta_desc.$cta_target.' data-moduletitle="'.esc_attr($heading).'">' : '';
 // @pest-mutate-ignore: DecrementInteger,EmptyStringToNotEmpty,IncrementInteger
 $side_image_width = wp_get_attachment_image_src($side_image, 'full')[1] ?? '';
@@ -268,7 +268,7 @@ if ($geo_display) {
                             ?>
                         <li>
                             <?php if ($list_url) { ?>
-                            <a href="<?php echo esc_url($list_url); ?>"<?php echo $list_desc ? ' aria-label="'.esc_attr($list_desc).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>">
+                            <a href="<?php echo esc_url($list_url); ?>"<?php echo $list_desc ? ' aria-label="'.esc_attr(uamswp_label_in_name($list_text, $list_desc)).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>">
                             <?php } ?>
                             <?php if ($list_text) { ?>
                                 <?php echo esc_html($list_text); ?>

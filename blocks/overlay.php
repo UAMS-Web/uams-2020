@@ -207,7 +207,7 @@ if ($geo_display) {
                 <div class="text-container">
                     <h2><?php echo esc_html(uamswp_field_text($heading)); ?></h2>
                     <p><?php echo wp_kses_post(uamswp_field_text($body)); ?></p>
-                    <a href="<?php echo esc_url(uamswp_field_text($button_url)); ?>" aria-label="<?php echo esc_attr(uamswp_field_text($button_desc)); ?>" class="btn btn-white"<?php echo $button_target ? ' target="'.esc_attr(uamswp_field_text($button_target)).'"' : ''; ?> data-itemtitle="<?php echo esc_attr(uamswp_field_text($heading)); ?>"><?php echo esc_html(uamswp_field_text($button_text)); ?></a>
+                    <a href="<?php echo esc_url(uamswp_field_text($button_url)); ?>" aria-label="<?php echo esc_attr(uamswp_label_in_name(uamswp_field_text($button_text), uamswp_field_text($button_desc))); ?>" class="btn btn-white"<?php echo $button_target ? ' target="'.esc_attr(uamswp_field_text($button_target)).'"' : ''; ?> data-itemtitle="<?php echo esc_attr(uamswp_field_text($heading)); ?>"><?php echo esc_html(uamswp_field_text($button_text)); ?></a>
                 </div>
             </section>
 <?php

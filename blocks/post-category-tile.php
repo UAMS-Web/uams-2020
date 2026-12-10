@@ -176,8 +176,8 @@ if ($geo_display) {
                                          // echo wp_trim_words(get_the_excerpt(), 25, ' ...');  // Words instead of character
                                      }?></p>
                         <div class="cta-container">
-                            <a href="<?php the_permalink(); ?>" class="btn btn-primary" aria-label="Read <?php echo esc_attr(get_the_title()); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html(uamswp_field_text($post_button_text)); ?></a>
-                            <a href="<?php echo esc_url(get_category_link($category_id)); ?>" class="btn btn-outline-primary" aria-label="Full list of <?php echo esc_attr($category_name); ?> stories" data-moduletitle="<?php echo esc_attr($heading); ?>"  data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html(uamswp_field_text($cat_button_text)); ?></a>
+                            <a href="<?php the_permalink(); ?>" class="btn btn-primary" aria-label="<?php echo esc_attr(uamswp_label_in_name(uamswp_field_text($post_button_text), get_the_title())); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html(uamswp_field_text($post_button_text)); ?></a>
+                            <a href="<?php echo esc_url(get_category_link($category_id)); ?>" class="btn btn-outline-primary" aria-label="<?php echo esc_attr(uamswp_label_in_name(uamswp_field_text($cat_button_text), 'Full list of '.uamswp_field_text($category_name).' stories')); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>"  data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html(uamswp_field_text($cat_button_text)); ?></a>
                         </div>
                     </div>
                 </div>

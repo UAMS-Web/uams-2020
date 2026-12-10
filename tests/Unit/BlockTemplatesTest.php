@@ -247,6 +247,37 @@ it('gives the more link an accessible name that contains its visible text', func
     ['stacked', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
 ]);
 
+it('gives each item button and link an accessible name that contains its visible text', function (string $name, ?string $rows, string $text, string $description, string $value, string $label) use ($blockBaseCases): void {
+    $case = $blockBaseCases[$name];
+    if ($rows === null) {
+        $case['fields'][$text] = 'Learn more';
+        $case['fields'][$description] = $value;
+    } else {
+        foreach (array_keys($case['fields'][$rows]) as $row) {
+            $case['fields'][$rows][$row][$text] = 'Learn more';
+            $case['fields'][$rows][$row][$description] = $value;
+        }
+    }
+    $actual = BlockTemplateScenario::render($case);
+    Assert::assertStringContainsString('aria-label="ATTR('.$label.')"', $actual['html']);
+    Assert::assertStringContainsString('>HTML(Learn more)</a>', $actual['html']);
+})->with([
+    ['stacked', 'stacked_section', 'stacked_section_button_text', 'stacked_section_button_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['stacked', 'stacked_section', 'stacked_section_button_text', 'stacked_section_button_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['action-bar', 'action_bar_section', 'action_bar_section_button_text', 'action_bar_section_button_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['action-bar', 'action_bar_section', 'action_bar_section_button_text', 'action_bar_section_button_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['overlay', 'overlay_section', 'overlay_section_button_text', 'overlay_section_button_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['overlay', 'overlay_section', 'overlay_section_button_text', 'overlay_section_button_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['hero', 'hero', 'hero_button_text', 'hero_button_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['hero', 'hero', 'hero_button_text', 'hero_button_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['cta', null, 'cta_bar_button_text', 'cta_bar_button_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['cta', null, 'cta_bar_button_text', 'cta_bar_button_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['link-list', 'link_list_section', 'link_list_section_title', 'link_list_section_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['link-list', 'link_list_section', 'link_list_section_title', 'link_list_section_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['link-list-2', 'link_list_section', 'link_list_section_title', 'link_list_section_description', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['link-list-2', 'link_list_section', 'link_list_section_title', 'link_list_section_description', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+]);
+
 it('keeps a blank more-link URL when the stored stacked link is false', function () use ($blockCasesByLabel): void {
     $case = $blockCasesByLabel['stacked']['more'];
     $case['fields']['stacked_more_button_url'] = false;
@@ -268,7 +299,7 @@ $blockSinkCases = [
         'class="uams-module link-list link-list-layout-splitATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(link-list-block-7)" aria-label="ATTR(link_list_heading <&")"',
         '<span class="title">HTML(link_list_heading <&")</span>',
         '<p class="note">HTML(link_list_description <&")</p>',
-        'href="URL(https://example.test/go?x="<&)" target="ATTR(_blank)" aria-label="ATTR(link_list_section_description <&")" data-moduletitle="ATTR(link_list_heading <&")">HTML(link_list_section_title <&")</a>',
+        'href="URL(https://example.test/go?x="<&)" target="ATTR(_blank)" aria-label="ATTR(link_list_section_title <&": link_list_section_description <&")" data-moduletitle="ATTR(link_list_heading <&")">HTML(link_list_section_title <&")</a>',
         '<p>HTML(link_list_section_body <&")</p>',
     ]],
     ['action-bar', 'fields', [
@@ -276,7 +307,7 @@ $blockSinkCases = [
         '<h2 class="sr-only">HTML(action_bar_heading <&")</h2>',
         '<h3 class="h5" data-moduletitle="ATTR(action_bar_heading <&")">HTML(action_bar_section_heading <&")</h3>',
         '<p>HTML(action_bar_section_body <&")</p>',
-        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(action_bar_section_button_description <&")" target="ATTR(_blank)" data-moduletitle="ATTR(action_bar_heading <&")" data-itemtitle="ATTR(action_bar_section_heading <&")">HTML(action_bar_section_button_text <&")</a>',
+        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(action_bar_section_button_text <&": action_bar_section_button_description <&")" target="ATTR(_blank)" data-moduletitle="ATTR(action_bar_heading <&")" data-itemtitle="ATTR(action_bar_section_heading <&")">HTML(action_bar_section_button_text <&")</a>',
     ]],
     ['call-out', 'fields', [
         'class="uams-module extra-padding call-outATTR( custom class alignwide) ATTR(bg-white) bg-image" id="ATTR(call-out-block-7)" aria-label="ATTR(call_out_heading <&")"',
@@ -301,15 +332,15 @@ $blockSinkCases = [
         'alt="ATTR(hero_image_alt_text <&")"',
         '<h2>HTML(hero_heading <&")</h2>',
         '<p>POST(hero_body <&")</p>',
-        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(hero_button_description <&")" target="ATTR(_blank)" data-itemtitle="ATTR(hero_heading <&")">HTML(hero_button_text <&")</a>',
+        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(hero_button_text <&": hero_button_description <&")" target="ATTR(_blank)" data-itemtitle="ATTR(hero_heading <&")">HTML(hero_button_text <&")</a>',
     ]],
     ['image-side-by-side', 'fields', [
         'class="uams-module no-padding side-by-side ATTR(uams-side-by-side-block custom class alignwide) image-on-ATTR(right) image-background-ATTR(top) ATTR(bg-white)" id="side-by-side-ATTR(CLASS(image-side-block-7))" aria-label="ATTR(side_heading <&")"',
         'aria-label="ATTR(Override <&)" role="img"',
         '<h2 class="h3">HTML(side_heading <&")</h2>',
         '<p>HTML(side_layout_link_text <&")</p>',
-        '<a href="URL(https://example.test/go?x="<&)" aria-label="ATTR(List description)" data-moduletitle="ATTR(side_heading <&")">',
-        '<a class="btn btn-primary" href="URL(https://example.test/go?x="<&)" aria-label="ATTR(CTA description)" target="ATTR(_blank)" data-moduletitle="ATTR(side_heading <&")">HTML(CTA <&)</a>',
+        '<a href="URL(https://example.test/go?x="<&)" aria-label="ATTR(List <&: List description)" data-moduletitle="ATTR(side_heading <&")">',
+        '<a class="btn btn-primary" href="URL(https://example.test/go?x="<&)" aria-label="ATTR(CTA <&: CTA description)" target="ATTR(_blank)" data-moduletitle="ATTR(side_heading <&")">HTML(CTA <&)</a>',
     ]],
     ['livewhale', 'fields', [
         'class="uams-module link-list link-list-layout-split livewhaleATTR( custom class alignwide) ATTR(bg-white)" id="0" aria-label="ATTR(livewhale_heading <&")"',
@@ -338,7 +369,7 @@ $blockSinkCases = [
         'class="uams-module link-listATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(link-list-block-7)" aria-label="ATTR(link_list_heading <&")"',
         '<span class="title">HTML(link_list_heading <&")</span>',
         '<p class="note">HTML(link_list_description <&")</p>',
-        'href="URL(https://example.test/go?x="<&)" target="ATTR(_blank)" aria-label="ATTR(link_list_section_description <&")">HTML(link_list_section_title <&")</a>',
+        'href="URL(https://example.test/go?x="<&)" target="ATTR(_blank)" aria-label="ATTR(link_list_section_title <&": link_list_section_description <&")">HTML(link_list_section_title <&")</a>',
         '<p>HTML(link_list_section_body <&")</p>',
     ]],
     ['link-list-2', 'toggle-link_list_icons', [
@@ -349,13 +380,13 @@ $blockSinkCases = [
         '<span class="title">HTML(post_tiles_heading <&")</span>',
         'href="URL(category:71)" aria-label="Full list of ATTR(Category & <name>) stories" data-moduletitle="ATTR(post_tiles_heading <&")" data-categorytitle="ATTR(Category & <name>)">HTML(Category & <name>)</a>',
         '<p class="card-text">HTML(STRIPPED(',
-        'aria-label="Read ATTR(Post <title> &)" data-moduletitle="ATTR(post_tiles_heading <&")" data-categorytitle="ATTR(Category & <name>)">HTML(post_tiles_section_post_button_text <&")</a>',
+        'aria-label="ATTR(post_tiles_section_post_button_text <&": Post <title> &)" data-moduletitle="ATTR(post_tiles_heading <&")" data-categorytitle="ATTR(Category & <name>)">HTML(post_tiles_section_post_button_text <&")</a>',
         '>HTML(post_tiles_section_category_button_text <&")</a>',
     ]],
     ['post-category-tile', 'fields', [
         'class="uams-module post-category-tileATTR( custom class alignwide) ATTR(bg-white)" id="ATTR(post-category-tile-block-7)"',
         '<p>HTML(STRIPPED(',
-        'aria-label="Read ATTR(Post <title> &)"',
+        'aria-label="ATTR(post_tile_post_button_text <&": Post <title> &)"',
         'href="URL(category:71)" class="btn btn-outline-primary"',
     ]],
     ['overlay', 'fields', [
@@ -376,7 +407,7 @@ $blockSinkCases = [
     ['cta', 'fields', [
         'class="uams-module cta-bar ATTR( custom class alignwide) ATTR(horizontal) ATTR(bg-white)',
         '<h2>HTML(cta_bar_heading <&")</h2>',
-        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(cta_bar_button_description <&")" class=" btn btn-primary btn-lg" target="ATTR(_blank)" data-moduletitle="ATTR(cta_bar_heading <&")">HTML(cta_bar_button_text <&")</a>',
+        'href="URL(https://example.test/go?x="<&)" aria-label="ATTR(cta_bar_button_text <&": cta_bar_button_description <&")" class=" btn btn-primary btn-lg" target="ATTR(_blank)" data-moduletitle="ATTR(cta_bar_heading <&")">HTML(cta_bar_button_text <&")</a>',
     ]],
 ];
 
@@ -616,7 +647,7 @@ it('omits an absent quote speaker title while retaining the quotation', function
 it('preserves partial CTA link groups and their observable escaping calls', function (array $group, array $prefix, bool $hasLink) use ($blockBaseCases): void {
     $case = $blockBaseCases['image-side-by-side'];
     $escapes = array_values(array_filter($case['expected']['calls'], static fn (array $call): bool => $call[0] === 'esc_attr'));
-    Assert::assertSame([['esc_attr', '_blank'], ['esc_attr', 'CTA description'], ['esc_attr', $case['fields']['side_heading']]], array_slice($escapes, 0, 3));
+    Assert::assertSame([['esc_attr', '_blank'], ['esc_attr', 'CTA <&: CTA description'], ['esc_attr', $case['fields']['side_heading']]], array_slice($escapes, 0, 3));
     $case['fields']['side_cta'] = $group;
     $actual = BlockTemplateScenario::render($case);
     $expected = array_merge(array_map(static fn (string $value): array => ['esc_attr', $value], $prefix), array_slice($escapes, 3));
@@ -625,7 +656,7 @@ it('preserves partial CTA link groups and their observable escaping calls', func
     Assert::assertSame($hasLink ? 1 : 0, substr_count($actual['html'], '<a class="btn btn-primary"'));
     Assert::assertStringContainsString('HTML(Partial CTA)', $actual['html']);
     if (! $hasLink) {
-        $anchor = '<a class="btn btn-primary" href="URL(https://example.test/go?x="<&)" aria-label="ATTR(CTA description)" target="ATTR(_blank)" data-moduletitle="ATTR('.$case['fields']['side_heading'].')">';
+        $anchor = '<a class="btn btn-primary" href="URL(https://example.test/go?x="<&)" aria-label="ATTR(CTA <&: CTA description)" target="ATTR(_blank)" data-moduletitle="ATTR('.$case['fields']['side_heading'].')">';
         $expectedHtml = str_replace($anchor.'HTML(CTA <&)', 'HTML(Partial CTA)', $case['expected']['html'], $replaced);
         Assert::assertSame(1, $replaced);
         Assert::assertTrue($expectedHtml === $actual['html'], 'A partial CTA changed the saved complete markup.');
