@@ -115,7 +115,7 @@ if ($geo_display) {
                             <span class="<?php echo esc_attr($link_icon ?: 'fas fa-link'); ?> fa-stack-1x fa-inverse"></span>
                         </span>
                     <?php } // endif?>
-                    <h3 class="h5"><a class="stretched-link" href="<?php echo esc_url($link_url); ?>"<?php echo $link_target ? ' target="'.esc_attr($link_target).'"' : ''; ?> aria-label="<?php echo esc_attr($link_desc); ?>"><?php echo esc_html($link_title); ?></a></h3>
+                    <h3 class="h5"><a class="stretched-link" href="<?php echo esc_url($link_url); ?>"<?php echo $link_target ? ' target="'.esc_attr($link_target).'"' : ''; ?> aria-label="<?php echo esc_attr(uamswp_label_in_name($link_title, $link_desc)); ?>"><?php echo esc_html($link_title); ?></a></h3>
                     <?php echo $body ? '<p>'.esc_html($body).'</p>' : ''; ?>
                 </div>
             </div>

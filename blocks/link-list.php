@@ -114,7 +114,7 @@ if ($geo_display) {
                                 ?>
                         <li class="item">
                             <div class="text-container">
-                                <h3 class="h5"><a class="stretched-link" href="<?php echo esc_url($link_url); ?>"<?php echo $link_target ? ' target="'.esc_attr($link_target).'"' : ''; ?> aria-label="<?php echo esc_attr($link_desc); ?>" data-moduletitle="<?php echo esc_attr(uamswp_field_text($heading)); ?>"><?php echo esc_html($link_title); ?></a></h3>
+                                <h3 class="h5"><a class="stretched-link" href="<?php echo esc_url($link_url); ?>"<?php echo $link_target ? ' target="'.esc_attr($link_target).'"' : ''; ?> aria-label="<?php echo esc_attr(uamswp_label_in_name($link_title, $link_desc)); ?>" data-moduletitle="<?php echo esc_attr(uamswp_field_text($heading)); ?>"><?php echo esc_html($link_title); ?></a></h3>
                                 <?php echo $body ? '<p>'.esc_html($body).'</p>' : ''; ?>
                             </div>
                         </li>

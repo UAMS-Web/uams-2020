@@ -181,8 +181,8 @@ if ($geo_display) {
                                     }
                         ?></p>
                         <div class="cta-container">
-                            <a class="btn btn-primary" href="<?php the_permalink(); ?>" aria-label="Read <?php echo esc_attr(get_the_title()); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($post_button_text); ?></a>
-                            <a class="btn btn-outline-primary" href="<?php echo esc_url(get_category_link($category_id)); ?>" aria-label="Full list of <?php echo esc_attr($category_name); ?> stories" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($cat_button_text); ?></a>
+                            <a class="btn btn-primary" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(uamswp_label_in_name(uamswp_field_text($post_button_text), get_the_title())); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($post_button_text); ?></a>
+                            <a class="btn btn-outline-primary" href="<?php echo esc_url(get_category_link($category_id)); ?>" aria-label="<?php echo esc_attr(uamswp_label_in_name(uamswp_field_text($cat_button_text), 'Full list of '.uamswp_field_text($category_name).' stories')); ?>" data-moduletitle="<?php echo esc_attr($heading); ?>" data-categorytitle="<?php echo esc_attr($category_name); ?>"><?php echo esc_html($cat_button_text); ?></a>
                         </div>
                         
                     </div>

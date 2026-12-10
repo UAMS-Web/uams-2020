@@ -223,7 +223,7 @@ if ($geo_display) {
                         </div>
                         <?php echo $action_type == 'url' ?
                             '<div class="btn-container">
-                            <a href="'.esc_url(uamswp_field_text($button_link['url'] ?? null)).'" aria-label="'.esc_attr($button_desc).'" class=" btn btn-'.$btn_color.($size == 'large' ? ' btn-lg' : '').'"'.($button_target ? ' target="'.esc_attr($button_target).'"' : '').' data-moduletitle="'.esc_attr($heading).'">'.esc_html($button_text).'</a>
+                            <a href="'.esc_url(uamswp_field_text($button_link['url'] ?? null)).'" aria-label="'.esc_attr(uamswp_label_in_name($button_text, $button_desc)).'" class=" btn btn-'.$btn_color.($size == 'large' ? ' btn-lg' : '').'"'.($button_target ? ' target="'.esc_attr($button_target).'"' : '').' data-moduletitle="'.esc_attr($heading).'">'.esc_html($button_text).'</a>
                         </div>'
                             : ''; ?>
                         <?php echo $action_type == 'phone' ?

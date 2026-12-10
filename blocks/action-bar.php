@@ -115,7 +115,7 @@ if ($geo_display) {
                         <h3 class="h5" data-moduletitle="<?php echo esc_attr($heading); ?>"><?php echo esc_html($section_heading); ?></h3>
                         <p><?php echo esc_html($body); ?></p>
                     </div>
-                    <a class="btn btn-<?php echo esc_attr($btn_color); ?>" href="<?php echo esc_url($button_url); ?>" aria-label="<?php echo esc_attr($button_desc); ?>"<?php echo $button_target ? ' target="'.esc_attr($button_target).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>" data-itemtitle="<?php echo esc_attr($section_heading); ?>"><?php echo esc_html($button_text); ?></a>
+                    <a class="btn btn-<?php echo esc_attr($btn_color); ?>" href="<?php echo esc_url($button_url); ?>" aria-label="<?php echo esc_attr(uamswp_label_in_name($button_text, $button_desc)); ?>"<?php echo $button_target ? ' target="'.esc_attr($button_target).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>" data-itemtitle="<?php echo esc_attr($section_heading); ?>"><?php echo esc_html($button_text); ?></a>
                 </div>
             </div>
     <?php

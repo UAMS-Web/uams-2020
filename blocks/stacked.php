@@ -180,7 +180,7 @@ if ($geo_display) {
                                     <h3 class="card-title h5"><?php echo esc_html($item_heading); ?></h3>
                                     <p class="card-text"><?php echo esc_html($body); ?></p>
                                     <?php if ($button_text) { ?>  
-                                        <a href="<?php echo esc_url($button_url); ?>" class="btn btn-primary stretched-link" aria-label="<?php echo esc_attr($button_desc); ?>"<?php echo $button_target ? ' target="'.esc_attr($button_target).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>" data-itemtitle="<?php echo esc_attr($item_heading); ?>"><?php echo esc_html($button_text); ?></a>
+                                        <a href="<?php echo esc_url($button_url); ?>" class="btn btn-primary stretched-link" aria-label="<?php echo esc_attr(uamswp_label_in_name($button_text, $button_desc)); ?>"<?php echo $button_target ? ' target="'.esc_attr($button_target).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>" data-itemtitle="<?php echo esc_attr($item_heading); ?>"><?php echo esc_html($button_text); ?></a>
                                     <?php } // endif?>
                                 </div>
                             </div>
