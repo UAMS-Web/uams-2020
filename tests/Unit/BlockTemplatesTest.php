@@ -233,6 +233,20 @@ it('prints the escaped target on the more link only when the link has one', func
     ['stacked', '', false],
 ]);
 
+it('gives the more link an accessible name that contains its visible text', function (string $name, string $description, string $label) use ($blockCasesByLabel): void {
+    $case = $blockCasesByLabel[$name][$name === 'gallery' ? 'gallery-3-none' : 'more'];
+    $case['fields'][$name.'_more_button_text'] = 'Learn more';
+    $case['fields'][$name.'_more_button_description'] = $description;
+    $actual = BlockTemplateScenario::render($case);
+    Assert::assertStringContainsString('aria-label="ATTR('.$label.')"', $actual['html']);
+    Assert::assertStringContainsString('>HTML(Learn more)</a>', $actual['html']);
+})->with([
+    ['gallery', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['gallery', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+    ['stacked', 'ABC Department overview', 'Learn more: ABC Department overview'],
+    ['stacked', 'Learn more about the ABC Department', 'Learn more about the ABC Department'],
+]);
+
 it('keeps a blank more-link URL when the stored stacked link is false', function () use ($blockCasesByLabel): void {
     $case = $blockCasesByLabel['stacked']['more'];
     $case['fields']['stacked_more_button_url'] = false;
@@ -357,7 +371,7 @@ $blockSinkCases = [
     ]],
     ['stacked', 'more', [
         '<p class="lead">HTML(stacked_more_text <&")</p>',
-        'href="URL(https://example.test/go?x="<&)" class="btn btn-outline-primary" aria-label="ATTR(stacked_more_button_description <&")" target="ATTR(_blank)">HTML(stacked_more_button_text <&")</a>',
+        'href="URL(https://example.test/go?x="<&)" class="btn btn-outline-primary" aria-label="ATTR(stacked_more_button_text <&": stacked_more_button_description <&")" target="ATTR(_blank)">HTML(stacked_more_button_text <&")</a>',
     ]],
     ['cta', 'fields', [
         'class="uams-module cta-bar ATTR( custom class alignwide) ATTR(horizontal) ATTR(bg-white)',

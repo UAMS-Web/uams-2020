@@ -20,16 +20,21 @@ it('renders the posts home with title and excerpt filters', function (): void {
     when('esc_url')->returnArg();
     when('esc_attr')->alias(htmlspecialchars(...));
     when('esc_html__')->returnArg();
+    when('__')->returnArg();
 
     require dirname(__DIR__, 2).'/home.php';
 
     expect(uamswp_post_title_link('ignored'))->toBe('<h2 class="module-title" itemprop="headline"><span class="title">A title & more</span></h2>')
-        ->and(uamswp_link_excerpt_more('<p>Excerpt'))->toBe('<p>Excerpt</p><p><a href="https://example.test/post/" class="btn btn-outline-primary" rel="bookmark" aria-label="A title &amp; more">Read More</a>');
+        ->and(uamswp_link_excerpt_more('<p>Excerpt'))->toBe('<p>Excerpt</p><p><a href="https://example.test/post/" class="btn btn-outline-primary" rel="bookmark" aria-label="Read More: A title &amp; more">Read More</a>');
 
     // A filtered excerpt that is not text counts as empty; a number keeps its digits.
     expect(uamswp_link_excerpt_more(null))->toStartWith('</p><p><a href="https://example.test/post/"')
         ->and(uamswp_link_excerpt_more(['a']))->toStartWith('</p><p><a href=')
         ->and(uamswp_link_excerpt_more(12))->toStartWith('12</p><p><a href=');
+
+    // The accessible name starts with the visible text (WCAG 2.5.3); a title already holding it is kept whole.
+    when('get_the_title')->justReturn('Read more about the clinic');
+    expect(uamswp_link_excerpt_more('x'))->toContain('aria-label="Read more about the clinic">Read More</a>');
 
     // A permalink that is false prints an empty link.
     when('get_the_permalink')->justReturn(false);
