@@ -1533,6 +1533,22 @@ add_filter('allowed_block_types_all', function ($allowed_blocks, $editor_context
         'core/freeform',
         // 'core/legacy-widget',
         'core/widget-group',
+        // Blocks added in WordPress 7.0.
+        'core/accordion',
+        'core/accordion-heading',
+        'core/accordion-item',
+        'core/accordion-panel',
+        'core/breadcrumbs',
+        'core/icon',
+        'core/math',
+        'core/post-time-to-read',
+        // Blocks added in WordPress 7.1.
+        'core/playlist',
+        'core/playlist-track',
+        'core/tabs',
+        'core/tab-list',
+        'core/tab-panel',
+        'core/tab-panels',
     ];
 
     // Administrator-only blocks.
