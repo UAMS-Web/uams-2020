@@ -28,6 +28,7 @@ The inserter category **Text** is WordPress's `common` category.
 
 ## When a block is available
 
+- **Core blocks added in WordPress 6.9, 7.0 and 7.1**, such as Accordion, Tabs and Breadcrumbs, are not in the inserter. A page that already uses one still shows it.
 - **UAMS News** is registered only while the UAMS news syndication plugin is active. Without it the block is not in the inserter.
 - **UAMS Section** holds headings, paragraphs, embeds, lists, quotes, images, shortcodes, tables, files, and Gravity Forms and Formidable forms. Administrators can also place **UAMS iFrame** inside it.
 - **UAMS iFrame** takes an `https://` address only, and when the site sets an approved host list (the `uamswp_iframe_allowed_hosts` filter), only an address on that list. Only administrators can insert it or see its fields; another editor opening a page that already holds one sees the preview and no fields. An address that fails the check shows a placeholder in the editor, and nothing on the published page.
