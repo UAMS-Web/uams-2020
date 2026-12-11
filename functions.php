@@ -1533,6 +1533,30 @@ add_filter('allowed_block_types_all', function ($allowed_blocks, $editor_context
         'core/freeform',
         // 'core/legacy-widget',
         'core/widget-group',
+        // Blocks added in WordPress 6.9.
+        'core/accordion',
+        'core/accordion-heading',
+        'core/accordion-item',
+        'core/accordion-panel',
+        'core/math',
+        'core/post-comments-count',
+        'core/post-comments-link',
+        'core/post-time-to-read',
+        'core/term-count',
+        'core/term-name',
+        'core/term-template',
+        'core/terms-query',
+        // Blocks added in WordPress 7.0.
+        'core/breadcrumbs',
+        'core/icon',
+        'core/navigation-overlay-close',
+        // Blocks added in WordPress 7.1.
+        'core/playlist',
+        'core/playlist-track',
+        'core/tabs',
+        'core/tab-list',
+        'core/tab-panel',
+        'core/tab-panels',
     ];
 
     // Administrator-only blocks.
