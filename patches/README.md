@@ -24,7 +24,7 @@ Retire this patch only after a compatible published tag contains the correction 
 2. Refresh `patches.lock.json` for the package release that no longer carries the patch; the file is retired in the package, not here.
 3. Retire the temporary guard and its `tests/Fixtures/mutation-function-defaults.php` fixture.
 4. Update this narrative and retain an annotated decision history.
-5. If no patches remain, retire the package requirement, the `repositories` entry, the plugin permission, and the root patch files; refresh the Composer lock when its manifest changes.
+5. If no patches remain, retire the package requirement, the plugin permission, and the root patch files; refresh the Composer lock when its manifest changes.
 6. Verify a fresh install, Composer validation, and the full eight-file mutation run.
 
 No patch-specific PHPStan exception is present: the repository excludes tests from that analysis. No upstream watcher workflow is added here.
