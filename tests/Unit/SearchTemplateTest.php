@@ -14,6 +14,8 @@ beforeEach(function (): void {
     $this->originalSearchGet = $_GET;
     $_GET = [];
     SearchTemplateLoader::load();
+    when('wp_unslash')->alias(static fn ($value): string => stripslashes((string) $value));
+    when('esc_html')->alias(htmlspecialchars(...));
 });
 
 afterEach(function (): void {

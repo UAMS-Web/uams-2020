@@ -286,7 +286,7 @@ it('shows an apostrophe without the slash WordPress adds to the query', function
     uamswp_search_page_heading();
     $html = ob_get_clean();
 
-    expect($html)->toContain("Search results for: O&#039;Brien</h1>")->not->toContain('O\\');
+    expect($html)->toContain('Search results for: O&#039;Brien</h1>')->not->toContain('O\\');
 });
 
 it('puts an apostrophe into the more results link without the added slash', function (): void {
@@ -299,5 +299,5 @@ it('puts an apostrophe into the more results link without the added slash', func
     uamswp_do_search_loop();
     $html = ob_get_clean();
 
-    expect($html)->toContain("?s=O%27Brien&type=page")->not->toContain('%5C');
+    expect($html)->toContain('?s=O%27Brien&type=page')->not->toContain('%5C');
 });
