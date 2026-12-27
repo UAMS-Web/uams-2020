@@ -249,3 +249,29 @@ it('retains populated conditions when the treatment group is empty', function ()
     expect($html)->toContain('Title 44', '<p>Preview Content<p>')
         ->toContain(' <div class="col-12 col-md-6 post-type treatment"><div class="inner-container content-width"><h2 class="module-title post-type-heading"><span class="title">Treatments</span></h2><p>Sorry, no content matched your criteria.</p></div></div>');
 });
+
+it('searches for the typed text and escapes it only where it is printed', function (): void {
+    $_GET = ['s' => 'a & b', 'type' => 'page'];
+    $this->searchState->rowsByType = ['page' => [['ID' => 12]]];
+    $this->searchState->totals = ['page' => 99];
+    ob_start();
+    uamswp_do_search_loop();
+    uamswp_search_page_heading();
+    $html = ob_get_clean();
+
+    expect(array_column($this->searchState->queries, 's'))->each->toBe('a & b')
+        ->and($html)->toContain('Search results for: a &amp; b</h1>');
+});
+
+it('puts the typed text into the more results link as a query value', function (): void {
+    $_GET = ['s' => 'a & b'];
+    $this->searchState->rowsByType = ['page' => [['ID' => 12]]];
+    $this->searchState->totals = ['page' => 99];
+    when('trailingslashit')->alias(static fn ($value): string => rtrim((string) $value, '/').'/');
+    when('home_url')->justReturn('https://example.test');
+    ob_start();
+    uamswp_do_search_loop();
+    $html = ob_get_clean();
+
+    expect($html)->toContain('?s=a+%26+b&type=page')->not->toContain('a &amp; b&type');
+});
