@@ -30,6 +30,7 @@ beforeEach(function (): void {
     $this->searchState = $state;
     when('class_exists')->alias(static fn ($class) => $class === 'UAMSPhysicians' ? $state->pluginAvailable : relay());
     when('esc_html')->alias(htmlspecialchars(...));
+    when('wp_unslash')->alias(static fn ($value): string => stripslashes((string) $value));
     when('get_query_var')->justReturn(2);
     when('uamswp_custom_loop_base')->alias(static function ($args) use ($state): void {
         $state->queries[] = $args;
@@ -274,4 +275,29 @@ it('puts the typed text into the more results link as a query value', function (
     $html = ob_get_clean();
 
     expect($html)->toContain('?s=a+%26+b&type=page')->not->toContain('a &amp; b&type');
+});
+
+it('shows an apostrophe without the slash WordPress adds to the query', function (): void {
+    $_GET = ['s' => "O\\'Brien", 'type' => 'page'];
+    $this->searchState->rowsByType = ['page' => [['ID' => 12]]];
+    $this->searchState->totals = ['page' => 99];
+    ob_start();
+    uamswp_do_search_loop();
+    uamswp_search_page_heading();
+    $html = ob_get_clean();
+
+    expect($html)->toContain("Search results for: O&#039;Brien</h1>")->not->toContain('O\\');
+});
+
+it('puts an apostrophe into the more results link without the added slash', function (): void {
+    $_GET = ['s' => "O\\'Brien"];
+    $this->searchState->rowsByType = ['page' => [['ID' => 12]]];
+    $this->searchState->totals = ['page' => 99];
+    when('trailingslashit')->alias(static fn ($value): string => rtrim((string) $value, '/').'/');
+    when('home_url')->justReturn('https://example.test');
+    ob_start();
+    uamswp_do_search_loop();
+    $html = ob_get_clean();
+
+    expect($html)->toContain("?s=O%27Brien&type=page")->not->toContain('%5C');
 });

@@ -389,7 +389,7 @@ function uamswp_do_search_loop(): void
                 }
                 if ($post_count > 5) {
                     // More results link.
-                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode($s).'&type='.$post_type);
+                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode(wp_unslash($s)).'&type='.$post_type);
                 }
             } else {
                 echo '<p>Sorry, no content matched your criteria.</p>';
@@ -441,7 +441,7 @@ function uamswp_do_search_loop(): void
                 echo '</div></div>';
                 // More results link.
                 if ($wp_query->found_posts > 6) {
-                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode($s).'&type='.$post_type[0]);
+                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode(wp_unslash($s)).'&type='.$post_type[0]);
                 }
 
                 echo '</div>'; // .col-12
@@ -538,7 +538,7 @@ function uamswp_do_search_loop(): void
                     }
                     if ($post_count > 5) {
                         // More results link.
-                        $conditions_treatments .= sprintf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div></div>', trailingslashit(home_url()).'?s='.urlencode($s).'&type='.$post_type);
+                        $conditions_treatments .= sprintf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div></div>', trailingslashit(home_url()).'?s='.urlencode(wp_unslash($s)).'&type='.$post_type);
                     } else {
                         $conditions_treatments .= '</div>';
                     }
@@ -601,7 +601,7 @@ function uamswp_do_search_loop(): void
                 echo '</div></div>';
                 // More results link.
                 if ($wp_query->found_posts > 4) {
-                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode($s).'&type='.$post_type[0]);
+                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode(wp_unslash($s)).'&type='.$post_type[0]);
                 }
 
                 /*
@@ -651,7 +651,7 @@ function uamswp_do_search_loop(): void
                 echo '</div></div>';
                 // More results link.
                 if ($wp_query->found_posts > 4) {
-                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode($s).'&type='.$post_type[0]);
+                    printf('<div class="more"><a href="%s" class="btn btn-outline-primary">More results</a></div>', trailingslashit(home_url()).'?s='.urlencode(wp_unslash($s)).'&type='.$post_type[0]);
                 }
 
                 /*
@@ -765,7 +765,7 @@ function uamswp_search_page_before_entry(): void
 function uamswp_search_page_heading(): void
 {
     $s = isset($_GET['s']) ? uamswp_field_text($_GET['s']) : '';
-    echo '<header class="entry-header"><h1 class="entry-title" itemprop="headline">Search results for: '.esc_html($s).'</h1></header>';
+    echo '<header class="entry-header"><h1 class="entry-title" itemprop="headline">Search results for: '.esc_html(wp_unslash($s)).'</h1></header>';
 }
 
 function uamswp_search_page_after_entry(): void
