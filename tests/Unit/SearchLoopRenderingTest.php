@@ -252,7 +252,7 @@ it('retains populated conditions when the treatment group is empty', function ()
 });
 
 it('searches for the typed text and escapes it only where it is printed', function (): void {
-    $_GET = ['s' => 'a & b', 'type' => 'page'];
+    $_GET = ['s' => 'a & b'];
     $this->searchState->rowsByType = ['page' => [['ID' => 12]]];
     $this->searchState->totals = ['page' => 99];
     ob_start();
@@ -278,7 +278,7 @@ it('puts the typed text into the more results link as a query value', function (
 });
 
 it('shows an apostrophe without the slash WordPress adds to the query', function (): void {
-    $_GET = ['s' => "O\\'Brien", 'type' => 'page'];
+    $_GET = ['s' => "O\\'Brien"];
     $this->searchState->rowsByType = ['page' => [['ID' => 12]]];
     $this->searchState->totals = ['page' => 99];
     ob_start();
