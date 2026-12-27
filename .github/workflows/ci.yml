@@ -351,10 +351,16 @@ jobs:
             exit 1
           fi
 
+  # The unit tests run on Linux, Windows and macOS, since paths and line endings differ between them
+  # (UAMS-Web/uams-claude-skills#1387). Every other job runs on Linux alone.
   pest:
-    name: Unit tests
+    name: Unit tests (${{ matrix.os }})
     needs: [rector, phpstan]
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
