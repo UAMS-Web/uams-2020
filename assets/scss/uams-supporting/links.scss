@@ -10,3 +10,9 @@ a {
     white-space: nowrap;
   }
 }
+
+// A link the theme makes from an email address or phone number typed in plain text. It sits above a card's stretched link, which would otherwise take the click.
+.contact-link {
+  position: relative;
+  z-index: 2;
+}

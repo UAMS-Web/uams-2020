@@ -35,6 +35,25 @@ The inserter category **Text** is WordPress's `common` category.
 - **On a page using the Marketing Landing Page template**, the inserter offers a shorter list: UAMS Hero and UAMS Counter List are left out, and the core blocks are offered only inside a **UAMS Section**.
 - **UAMS Content Block** is deprecated in favor of **UAMS Section**. It is hidden from the inserter, and pages that already use it still show and edit it.
 
+## Email addresses and phone numbers in plain text
+
+Type an email address or phone number as plain text, such as `Write to info@uams.edu or call 501-686-6080, ext. 123`. It becomes a link on the page: a `mailto:` link for an address and a `tel:` link for a number. Do not type HTML for the link: the field shows it as text. The field keeps what was typed, and only that counts against its character limit.
+
+It works in the body text of **UAMS Action Bar**, **UAMS Side-by-Side Image & Text** and **UAMS Stacked Image & Text** cards, and in the description and item text of **UAMS Link List** and the description of **UAMS Stacked Image & Text**. The same layouts in a Modules page work the same way. **UAMS Call-Out**, **UAMS Content Block**, **UAMS CTA Bar**, **UAMS Hero**, **UAMS Counter List** and **UAMS Text & Image Overlay** take HTML in their text, so a link can be added there the usual way.
+
+| Typed | Link |
+| --- | --- |
+| `info@uams.edu` | `mailto:info@uams.edu` |
+| `501-686-6080`, `501.686.6080`, `(501) 686-6080` | `tel:+15016866080` |
+| `1-800-942-8267`, `+1 800-942-8267` | `tel:+18009428267` |
+| `501-686-6080, ext. 123`, `501-686-6080 x123` | `tel:+15016866080;ext=123` |
+
+- **Not linked:** a number without separators (`5016866080`) or with spaces alone (`501 686 6080`), a number that is part of a longer one or follows `$` or `#`, and anything inside a web address. Years, dates, amounts, ZIP codes and grant numbers do not have the shape of a phone number.
+- **Fax numbers are not linked.** A number is a fax number when `fax` or `facsimile` follows it, or when it is the nearest label before it in the same sentence. In `Phone: 501-686-6080 Fax: 501-686-6081`, only the first is linked.
+- **An ID typed exactly like a phone number is linked.** Put `#` right before it to prevent that.
+- **Cards that are one link.** In **UAMS Stacked Image & Text** and **UAMS Link List**, where one link covers the whole card, the links in the text sit above it, so they can be followed.
+- **Headings, quotes, speaker names and button text** are not linked.
+
 ## The same layouts as modules
 
 A page using the **Modules** [page template](Page-templates.md) is built from the **UAMS Modules** field rather than from blocks. Its layouts match most of the blocks above: Content, Action Bar, Call-Out, Call-to-Action (CTA) Bar, Hero, Link List, UAMS News, Text & Image Overlay, Post Category Tile (Single and Double), Side-by-side Image & Text, Stacked Image & Text, LiveWhale Calendar, Gallery and Section. See [Building a page](Building-a-page.md).
