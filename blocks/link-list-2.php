@@ -87,7 +87,7 @@ if ($geo_display) {
     <h2 class="module-title <?php echo $hide_heading ? ' sr-only' : ''; ?>">
         <span class="title"><?php echo esc_html(uamswp_field_text($heading)); ?></span>
     </h2>
-    <?php echo $description ? '<p class="note">'.esc_html(uamswp_field_text($description)).'</p>' : ''; ?>
+    <?php echo $description ? '<p class="note">'.uamswp_link_contact_details($description).'</p>' : ''; ?>
     <div class="container-fluid">
         <div class="row">
         <?php
@@ -116,7 +116,7 @@ if ($geo_display) {
                         </span>
                     <?php } // endif?>
                     <h3 class="h5"><a class="stretched-link" href="<?php echo esc_url($link_url); ?>"<?php echo $link_target ? ' target="'.esc_attr($link_target).'"' : ''; ?> aria-label="<?php echo esc_attr(uamswp_label_in_name($link_title, $link_desc)); ?>"><?php echo esc_html($link_title); ?></a></h3>
-                    <?php echo $body ? '<p>'.esc_html($body).'</p>' : ''; ?>
+                    <?php echo $body ? '<p>'.uamswp_link_contact_details($body).'</p>' : ''; ?>
                 </div>
             </div>
         <?php

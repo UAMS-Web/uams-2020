@@ -245,7 +245,7 @@ if ($geo_display) {
             <div class="col-12 col-md-6 text-container">
                 <div class="text-inner-container">
                     <h2 class="h3"><?php echo esc_html($heading); ?></h2>
-                    <?php echo ! empty($body) ? '<p>'.esc_html($body).'</p>' : ''; ?>
+                    <?php echo ! empty($body) ? '<p>'.uamswp_link_contact_details($body).'</p>' : ''; ?>
                     <?php if ($is_quote) { ?>
                     <figure>
                         <blockquote>

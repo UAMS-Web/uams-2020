@@ -457,6 +457,180 @@ function uamswp_field_array($value): array
     return is_array($value) ? $value : [];
 }
 
+/**
+ * Escapes plain text and links the email addresses and phone numbers in it.
+ *
+ * A plain-text field cannot hold a link, so the link is made when the page is rendered and the
+ * stored text stays as typed (UAMS-Web/uams-2020#925). The Statamic page builder prints the same
+ * links from the same text (UAMS-Web/aether-page-builder#269), so a change to a rule here belongs
+ * there too. An email address becomes a `mailto:` link and a US phone number a `tel:` link. A
+ * number labeled as a fax number, and anything inside a web address, is not linked.
+ *
+ * Do not use it on text that holds markup it should keep: it escapes every tag.
+ *
+ * @param  mixed  $value  The plain text, as read from a field.
+ * @return string The escaped text with its links, or an empty string when the value is not text.
+ */
+function uamswp_link_contact_details($value): string
+{
+    $text = uamswp_field_text($value);
+
+    // Escape first, so the only markup in the result is what this function adds
+    $text = esc_html($text);
+
+    // Copy the text up to each match, then the match as a link or as it is
+    $out = '';
+    $copied = 0;
+    $labels_from = 0;
+    preg_match_all(uamswp_contact_details_pattern(), $text, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+    foreach ($matches as $match) {
+        [$matched, $start] = $match[0];
+        $out .= substr($text, $copied, $start - $copied);
+        $copied = $start + strlen($matched);
+
+        // A group that took no part in the match is empty or missing
+        $email = $match['email'][0] ?? '';
+        $line = $match['line'][0] ?? '';
+        if ($email !== '') {
+            $out .= uamswp_contact_link(uamswp_contact_email_href($email), $matched);
+
+            continue;
+        }
+
+        // A web address is passed over whole
+        if ($line === '') {
+            $out .= $matched;
+
+            continue;
+        }
+
+        // A label belongs to one number, so a later number does not read it again
+        $fax_label = uamswp_contact_fax_label_after(substr($text, $copied));
+        $is_fax = $fax_label !== '' || uamswp_contact_ends_with_fax_label(substr($text, $labels_from, $start - $labels_from));
+        $labels_from = $copied + strlen($fax_label);
+
+        $extension = ($match['extension'][0] ?? '') !== '' ? ';ext='.$match['extension'][0] : '';
+        $href = 'tel:+1'.$match['area'][0].$match['exchange'][0].$line.$extension;
+        $out .= $is_fax ? $matched : uamswp_contact_link($href, $matched);
+    }
+
+    return $out.substr($text, $copied);
+}
+
+/**
+ * A space as it stands in escaped text, as a pattern piece.
+ */
+function uamswp_contact_space(): string
+{
+    return '(?:\s|\x{00A0}|&nbsp;)';
+}
+
+/**
+ * The words that say which kind of number follows, as a pattern. The nearest one before a number decides.
+ */
+function uamswp_contact_label_pattern(): string
+{
+    return '(?<!\p{L})(?:(?<fax>(?:e-?)?fax(?:es|ed|ing)?|facsimile)|call|phone|telephone|tel|cell|mobile|voice|text)(?!\p{L})';
+}
+
+/**
+ * Builds the pattern that finds a web address, an email address or a US phone number in escaped text.
+ *
+ * @return string The pattern, with a named group for each part a link needs.
+ */
+function uamswp_contact_details_pattern(): string
+{
+    $space = uamswp_contact_space();
+
+    // A web address, which is passed over whole, so nothing inside it is linked
+    $web = '(?:https?:\/\/|www\.)(?:(?!&nbsp;|&lt;|&gt;|&quot;|\x{00A0})\S)+';
+
+    // One part of an email address before the `@`. An ampersand and an apostrophe are entities in escaped text.
+    // It never gives back what it matched, so a very long word cannot exhaust the pattern engine.
+    $part = '(?:[a-z0-9_%+\-]++|&amp;|&\#0?39;)++';
+
+    return <<<REGEX
+        /
+        {$web}
+        |
+        # An email address: nothing that could belong to it may stand on either side
+        (?<![\p{L}\p{N}_%+])
+        (?<email>(?=[a-z0-9_]){$part}(?:\.{$part})*+@(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.){1,10}[a-z]{2,})
+        (?![\p{L}\p{N}_@]|-[\p{L}\p{N}])
+        |
+        # A phone number, not part of a longer number, an amount or an identifier
+        (?<![\p{L}\p{N}_\$\#+])(?<![\p{L}\p{N}_][\-.])(?<!\p{L}\/)
+        (?:\+1(?:[\-.]|{$space})?|1[\-.])?
+        (?:
+            \((?<area>[2-9]\d{2})\){$space}?(?<exchange>[2-9]\d{2})[\-.]
+            |
+            (?<area>[2-9]\d{2})(?<separator>[\-.])(?<exchange>[2-9]\d{2})\k<separator>
+        )
+        (?<line>\d{4})
+        (?:{$space}{0,3},?{$space}{0,3}(?:extension|ext|x)[.:]?{$space}{0,3}(?<extension>\d{1,7}))?
+        (?![\p{L}\p{N}_]|[\-.]\d|-\p{L})
+        /uixJ
+        REGEX;
+}
+
+/**
+ * Wraps text in a link.
+ *
+ * The class lets the theme lift the link above a card's stretched link, which would otherwise take the click.
+ *
+ * @param  string  $href  The address, holding no character that needs escaping.
+ * @param  string  $text  The escaped text, as typed.
+ * @return string The link.
+ */
+function uamswp_contact_link(string $href, string $text): string
+{
+    return '<a class="contact-link" href="'.$href.'">'.$text.'</a>';
+}
+
+/**
+ * Builds the `mailto:` address of an email address in escaped text.
+ *
+ * @param  string  $email  The escaped address.
+ * @return string The address, with what a link may not hold percent-encoded.
+ */
+function uamswp_contact_email_href(string $email): string
+{
+    [$local, $domain] = explode('@', htmlspecialchars_decode($email, ENT_QUOTES));
+
+    // A plus sign is allowed as it is, and is common in an address
+    return 'mailto:'.str_replace('%2B', '+', rawurlencode($local)).'@'.$domain;
+}
+
+/**
+ * Says whether the last label in the text before a number names a fax.
+ *
+ * @param  string  $before  The escaped text between the number and the one before it.
+ * @return bool Whether the number is a fax number.
+ */
+function uamswp_contact_ends_with_fax_label(string $before): bool
+{
+    // A new sentence ends what the labels before it apply to, so its start counts as a label of its own
+    $new_sentence = '[.!?;]'.uamswp_contact_space().'+(?-i:(?=\p{Lu}))';
+    preg_match_all('/'.$new_sentence.'|'.uamswp_contact_label_pattern().'/ui', $before, $labels, PREG_SET_ORDER);
+
+    return isset(end($labels)['fax']);
+}
+
+/**
+ * Reads a fax label that follows a number, such as ` (fax)`.
+ *
+ * @param  string  $after  The escaped text after the number.
+ * @return string The label, or an empty string when there is none or it belongs to the next number.
+ */
+function uamswp_contact_fax_label_after(string $after): string
+{
+    $space = uamswp_contact_space();
+    $pattern = "/^{$space}*(?:\({$space}*(?:fax|facsimile)(?!\p{L})[^)]*\)|[,\-\x{2013}\x{2014}]?{$space}*(?:fax|facsimile)(?!\p{L})(?!(?:{$space}|[:.\#\-]|number|no|line|is)*\+?\(?\d))/ui";
+    preg_match($pattern, $after, $label);
+
+    return $label[0] ?? '';
+}
+
 /** Returns site & subsite info **/
 if (! function_exists('uams_get_site_info')) {
 

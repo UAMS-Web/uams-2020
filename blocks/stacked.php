@@ -134,7 +134,7 @@ if ($geo_display) {
                 <h2 class="module-title<?php echo ($hide_heading && $description) ? ' sr-only' : ''; ?>">
                     <span class="title"><?php echo esc_html($heading); ?></span>
                 </h2>
-                <?php echo $description ? '<div class="module-description"><p>'.esc_html($description).'</p></div>' : ''; ?>
+                <?php echo $description ? '<div class="module-description"><p>'.uamswp_link_contact_details($description).'</p></div>' : ''; ?>
             </div>
             <div class="col-12">
                 <div class="card-list card-list-left">
@@ -178,7 +178,7 @@ if ($geo_display) {
                                 </div>
                                 <div class="card-body">
                                     <h3 class="card-title h5"><?php echo esc_html($item_heading); ?></h3>
-                                    <p class="card-text"><?php echo esc_html($body); ?></p>
+                                    <p class="card-text"><?php echo uamswp_link_contact_details($body); ?></p>
                                     <?php if ($button_text) { ?>  
                                         <a href="<?php echo esc_url($button_url); ?>" class="btn btn-primary stretched-link" aria-label="<?php echo esc_attr(uamswp_label_in_name($button_text, $button_desc)); ?>"<?php echo $button_target ? ' target="'.esc_attr($button_target).'"' : ''; ?> data-moduletitle="<?php echo esc_attr($heading); ?>" data-itemtitle="<?php echo esc_attr($item_heading); ?>"><?php echo esc_html($button_text); ?></a>
                                     <?php } // endif?>
