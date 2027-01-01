@@ -509,7 +509,8 @@ function uamswp_link_contact_details($value): string
         $is_fax = $fax_label !== '' || uamswp_contact_ends_with_fax_label(substr($text, $labels_from, $start - $labels_from));
         $labels_from = $copied + strlen($fax_label);
 
-        $extension = ($match['extension'][0] ?? '') !== '' ? ';ext='.$match['extension'][0] : '';
+        // The extension is the last group, so a match without one leaves it out of the result
+        $extension = isset($match['extension']) ? ';ext='.$match['extension'][0] : '';
         $href = 'tel:+1'.$match['area'][0].$match['exchange'][0].$line.$extension;
         $out .= $is_fax ? $matched : uamswp_contact_link($href, $matched);
     }
