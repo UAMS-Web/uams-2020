@@ -59,7 +59,7 @@ It works in the body text of **UAMS Action Bar**, **UAMS Side-by-Side Image & Te
 The block editor's control for hiding a block is turned off for every block, whether it comes from WordPress, from this theme or from a plugin. The toolbar button (an eye), the **Hide** entry in a block's options menu and its keyboard shortcut are not offered.
 
 - **Content that should not show:** remove the block, or keep the page as a draft. A hidden block stays in the page and is easy to forget.
-- **A block hidden before the control was turned off** still prints nothing for visitors, whether it was hidden everywhere or on some screen sizes. The editor no longer marks it as hidden and offers no way to show it again, so it looks like any other block there. To show one, a developer has to change the block's stored setting; or copy its content into a new block and delete the old one.
+- **A block hidden before the control was turned off** still prints nothing for visitors, whether it was hidden everywhere or on some screen sizes. The editor offers no way to show it again. A block hidden everywhere does not appear in the editing area; it is listed in List View with a crossed-out eye, and selecting it there shows a "Block is hidden" note in the block sidebar, where it can still be deleted. To show one, a developer has to change the block's stored setting; or copy its content into a new block and delete the old one.
 
 ## The same layouts as modules
 
