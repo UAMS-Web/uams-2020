@@ -61,6 +61,16 @@ The block editor's control for hiding a block is turned off for every block, whe
 - **Content that should not show:** remove the block, or keep the page as a draft. A hidden block stays in the page and is easy to forget.
 - **A block hidden before the control was turned off** still prints nothing for visitors, whether it was hidden everywhere or on some screen sizes. The editor offers no way to show it again. A block hidden everywhere does not appear in the editing area; it is listed in List View with a crossed-out eye, and selecting it there shows a "Block is hidden" note in the block sidebar, where it can still be deleted. To show one, a developer has to change the block's stored setting; or copy its content into a new block and delete the old one.
 
+## Picture styles, filters and shadows
+
+The block editor's choices for making a picture look different are turned off:
+
+- **Image styles:** the Image block offers no **Default** or **Rounded** style, so a picture cannot be cropped to an oval or circle.
+- **Duotone filters:** no **Filters** panel, so a picture cannot be recolored in two colors.
+- **Shadows:** no **Shadow** control on any block, so a drop shadow cannot be added.
+
+A picture that already uses one keeps it for visitors: the rounded class, the duotone filter and the shadow are saved in the page and are still printed. In the editor, a saved duotone filter shows the picture in its original colors, and the choice cannot be changed or removed there. The shadow and duotone choices are `theme.json` settings that WordPress reads from 7.1; the style choices come from `assets/js/editor.js`.
+
 ## The same layouts as modules
 
 A page using the **Modules** [page template](Page-templates.md) is built from the **UAMS Modules** field rather than from blocks. Its layouts match most of the blocks above: Content, Action Bar, Call-Out, Call-to-Action (CTA) Bar, Hero, Link List, UAMS News, Text & Image Overlay, Post Category Tile (Single and Double), Side-by-side Image & Text, Stacked Image & Text, LiveWhale Calendar, Gallery and Section. See [Building a page](Building-a-page.md).

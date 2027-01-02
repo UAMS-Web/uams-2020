@@ -16,6 +16,7 @@
             "custom": false,
             "customDuotone": false,
             "customGradient": false,
+            "defaultDuotone": false,
             "defaultGradients": false,
             "defaultPalette": false,
             "duotone": [],
@@ -34,6 +35,10 @@
         "layout": {
             "contentSize": "630px",
             "wideSize": "1020px"
+        },
+        "shadow": {
+            "defaultPresets": false,
+            "presets": []
         },
         "spacing": {
             "blockGap": null,

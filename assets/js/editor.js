@@ -78,4 +78,6 @@ wp.domReady( () => {
 //	wp.blocks.unregisterBlockType( 'core-embed/wordpress-tv' );
 //	wp.blocks.unregisterBlockType( 'core-embed/amazon-kindle' );
 	wp.plugins.unregisterPlugin('genesis-sidebar');
+	// The Image block's own styles: Default and Rounded (an oval or circle crop is not part of the design).
+	wp.blocks.unregisterBlockStyle( 'core/image', [ 'default', 'rounded' ] );
 } );
