@@ -278,7 +278,7 @@ parameters:
         -
             identifier: argument.type
             path: lib/scripts.php
-            count: 3
+            count: 2
         # `gallery_image_dimension()` documents `$ratio` as `int`, and the crop select passes a decimal string such as '1.7778' or -1, so the seven calls read as mismatched. Correcting the docblock belongs to `functions.php`, outside this slice, tracked in #780.
         -
             identifier: argument.type

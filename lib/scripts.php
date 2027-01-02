@@ -245,8 +245,6 @@ function uamswp_gutenberg_scripts(): void
     wp_enqueue_script('theme-editor', get_stylesheet_directory_uri().'/assets/js/editor.js', ['wp-blocks', 'wp-dom'], filemtime(get_stylesheet_directory().'/assets/js/editor.js'), true);
     // Loaded in the head (not footer) so the transform filter exists before ACF registers its blocks.
     wp_enqueue_script('uamswp-content-transform', get_stylesheet_directory_uri().'/assets/js/uams-content-transform.js', ['wp-hooks', 'wp-blocks'], filemtime(get_stylesheet_directory().'/assets/js/uams-content-transform.js'), false);
-    // Loaded in the head for the same reason: the filter must exist before any block type is registered.
-    wp_enqueue_script('uamswp-disable-block-visibility', get_stylesheet_directory_uri().'/assets/js/disable-block-visibility.js', ['wp-hooks'], filemtime(get_stylesheet_directory().'/assets/js/disable-block-visibility.js'), false);
 }
 
 add_action('enqueue_block_editor_assets', 'uamswp_gutenberg_scripts');
