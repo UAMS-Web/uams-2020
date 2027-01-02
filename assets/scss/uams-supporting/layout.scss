@@ -208,7 +208,10 @@ section.archive-description .entry-content {
         }
     }
 
-    > p, > ul, > ol {
+    // A Section block keeps its blocks inside `.acf-innerblocks-container`, so the last paragraph or list sits one
+    // level down; it loses its bottom margin there too, as in a Content block (UAMS-Web/uams-2020#929).
+    > p, > ul, > ol,
+    > .acf-innerblocks-container > p, > .acf-innerblocks-container > ul, > .acf-innerblocks-container > ol {
         &:last-child {
             margin-bottom: 0;
         }
