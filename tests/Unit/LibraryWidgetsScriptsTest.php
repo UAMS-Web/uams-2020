@@ -125,10 +125,20 @@ it('pins the Content Security Policy directives and the hosts the Google search 
         ."font-src 'self' data: https://fonts.gstatic.com; "
         ."img-src 'self' data: https://www.google.com https://*.gstatic.com https://clients1.google.com https://secure.gravatar.com; "
         ."connect-src 'self' https://cse.google.com https://clients1.google.com https://www.uams.edu; "
-        ."frame-src 'self' https://www.googletagmanager.com; "
+        ."frame-src 'self' https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; "
         ."object-src 'none'; "
         ."base-uri 'self'"
     );
+});
+
+it('lets the frame-src directive allow every host an editor may embed a video from', function (): void {
+    Functions\expect('uamswp_framing_list')->once()->with('UAMSWP_CSP_EXTRA_SOURCES')->andReturn([]);
+    preg_match('/frame-src ([^;]*)/', uamswp_csp_policy(), $directive);
+
+    expect(array_keys(uamswp_embed_video_hosts()))->not->toBeEmpty();
+    foreach (array_keys(uamswp_embed_video_hosts()) as $host) {
+        expect($directive[1])->toContain('https://'.$host);
+    }
 });
 
 it('allows eval for scripts only on a search request', function (): void {

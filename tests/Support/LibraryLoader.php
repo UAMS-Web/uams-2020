@@ -43,7 +43,7 @@ final class LibraryLoader
         }
 
         when('uams_get_site_info')->justReturn(['site' => 'institute', 'subsite' => 'eye', 'department' => 'main']);
-        foreach (['a11y', 'bootstrap', 'breadcrumb', 'comment', 'customizer', 'pagination', 'search', 'search-tray', 'site-container-outer', 'geo', 'footer-widgets', 'extras', 'favicon', 'footer', 'header', 'misc', 'nav', 'page', 'quicklinks', 'scripts', 'tgm', 'users', 'media-credit', 'widget-areas', 'widgets', 'modules/class-wp-bootstrap-pagewalker'] as $file) {
+        foreach (['a11y', 'bootstrap', 'breadcrumb', 'comment', 'customizer', 'embeds', 'pagination', 'search', 'search-tray', 'site-container-outer', 'geo', 'footer-widgets', 'extras', 'favicon', 'footer', 'header', 'misc', 'nav', 'page', 'quicklinks', 'scripts', 'tgm', 'users', 'media-credit', 'widget-areas', 'widgets', 'modules/class-wp-bootstrap-pagewalker'] as $file) {
             require dirname(__DIR__, 2).'/lib/'.$file.'.php';
         }
 

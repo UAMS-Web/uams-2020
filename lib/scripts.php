@@ -184,7 +184,7 @@ function uamswp_csp_policy(bool $search = false): string
         'font-src '.$sources("'self' data: https://fonts.gstatic.com"),
         'img-src '.$sources("'self' data: https://www.google.com https://*.gstatic.com https://clients1.google.com https://secure.gravatar.com"),
         'connect-src '.$sources("'self' https://cse.google.com https://clients1.google.com https://www.uams.edu"),
-        'frame-src '.$sources("'self' https://www.googletagmanager.com"),
+        'frame-src '.$sources("'self' https://www.googletagmanager.com ".implode(' ', array_map(static fn (string $host): string => 'https://'.$host, array_keys(uamswp_embed_video_hosts())))),
         "object-src 'none'",
         "base-uri 'self'",
     ]);

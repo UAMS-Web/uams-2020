@@ -88,7 +88,7 @@ if ($geo_display) {
                 <h2 class="module-title <?php echo $hide_heading ? ' sr-only' : ''; ?>">
                     <span class="title"><?php echo esc_html(uamswp_field_text($heading)); ?></span>
                 </h2>
-                <?php echo $content_block ? '<div class="module-body">'.wp_kses_post(uamswp_field_text($content_block)).'</div>' : ''; ?>
+                <?php echo $content_block ? '<div class="module-body">'.uamswp_kses_content(uamswp_field_text($content_block)).'</div>' : ''; ?>
             </div>
         </div>
     </div>

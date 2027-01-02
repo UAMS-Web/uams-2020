@@ -35,6 +35,12 @@ The inserter category **Text** is WordPress's `common` category.
 - **On a page using the Marketing Landing Page template**, the inserter offers a shorter list: UAMS Hero and UAMS Counter List are left out, and the core blocks are offered only inside a **UAMS Section**.
 - **UAMS Content Block** is deprecated in favor of **UAMS Section**. It is hidden from the inserter, and pages that already use it still show and edit it.
 
+## Videos in a Content block
+
+A video that an editor embeds in the text of a **UAMS Content Block** shows on the page when it comes from YouTube (`www.youtube.com` or `www.youtube-nocookie.com`) or Vimeo (`player.vimeo.com`) and its address starts with `https://`. A frame from any other host is removed when the page prints, so the block shows an empty box where it sat. The same hosts are allowed to frame in the theme's Content Security Policy.
+
+No other block keeps a frame. **UAMS CTA Bar** and the description of **UAMS Gallery** take formatted text and remove any frame in it, and **UAMS Call-Out**, **UAMS Hero**, **UAMS Text & Image Overlay** and **UAMS Counter List** take a plain text area that has no video button.
+
 ## Email addresses and phone numbers in plain text
 
 Type an email address or phone number as plain text, such as `Write to info@uams.edu or call 501-686-6080, ext. 123`. It becomes a link on the page: a `mailto:` link for an address and a `tel:` link for a number. Do not type HTML for the link: the field shows it as text. The field keeps what was typed, and only that counts against its character limit.

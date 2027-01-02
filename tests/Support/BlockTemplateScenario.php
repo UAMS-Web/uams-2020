@@ -62,7 +62,7 @@ final class BlockTemplateScenario
         when('is_admin')->justReturn($case['admin']);
 
         $escapeCalls = 0;
-        foreach (['esc_attr' => 'ATTR', 'esc_html' => 'HTML', 'esc_url' => 'URL', 'wp_kses_post' => 'POST', 'sanitize_title_with_dashes' => 'SLUG', 'sanitize_html_class' => 'CLASS', 'sanitize_text_field' => 'TEXT'] as $function => $marker) {
+        foreach (['esc_attr' => 'ATTR', 'esc_html' => 'HTML', 'esc_url' => 'URL', 'wp_kses_post' => 'POST', 'uamswp_kses_content' => 'POST', 'sanitize_title_with_dashes' => 'SLUG', 'sanitize_html_class' => 'CLASS', 'sanitize_text_field' => 'TEXT'] as $function => $marker) {
             when($function)->alias(static function ($value) use ($function, $marker, &$escapeCalls, &$calls): string {
                 if (++$escapeCalls > 2000) {
                     throw new \RuntimeException('Block rendering did not finish within 2,000 escaping calls.');

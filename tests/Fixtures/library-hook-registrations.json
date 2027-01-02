@@ -72,6 +72,13 @@
         ],
         [
             "filter",
+            "wp_kses_allowed_html",
+            "uamswp_content_kses_tags",
+            10,
+            2
+        ],
+        [
+            "filter",
             "genesis_prev_link_text",
             "uamswp_genesis_prev_link_text_numeric",
             10,
