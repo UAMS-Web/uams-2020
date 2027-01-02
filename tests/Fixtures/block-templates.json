@@ -78238,7 +78238,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78316,7 +78316,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78394,7 +78394,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78466,7 +78466,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-module-5)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-module-5)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78541,7 +78541,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-SLUG(Module & Anchor))\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-SLUG(Module & Anchor))\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78614,7 +78614,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-8)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-8)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78687,7 +78687,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-module-1)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull) ATTR(bg-white)\" id=\"ATTR(uams-section-module-1)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78765,7 +78765,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull x) ATTR(bg-white)\" id=\"ATTR(Chosen & Anchor)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull x) ATTR(bg-white)\" id=\"ATTR(Chosen & Anchor)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78845,7 +78845,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78913,7 +78913,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR()\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML()</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR()\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML()</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -78991,7 +78991,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -79069,7 +79069,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR()\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR()\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -111687,7 +111687,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12 sr-only\">\n                <h2 class=\"module-title sr-only\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-white)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12 sr-only\">\n                <h2 class=\"module-title sr-only\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -111765,7 +111765,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-gray)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-gray)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -111843,7 +111843,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-auto)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-auto)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",
@@ -111921,7 +111921,7 @@
         "thumbnail": 47,
         "excerpt": false,
         "expected": {
-            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-red)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"module-body\">\n                <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />            </div>\n        </div>\n    </div>\n</section>",
+            "html": "  \n<section class=\"ATTR(uams-module section-block block-section alignfull custom class) ATTR(bg-red)\" id=\"ATTR(uams-section-block-7)\" aria-label=\"ATTR(section_heading <&\")\">\n    <div class=\"container-fluid\">\n        <div class=\"row\">\n            <div class=\"col-12\">\n                <h2 class=\"module-title\">\n                    <span class=\"title\">HTML(section_heading <&\")</span>\n                </h2>\n            </div>\n            <div class=\"col-12\">\n                <div class=\"module-body\">\n                    <InnerBlocks allowedBlocks=\"ATTR([\"core\\/paragraph\",\"acf\\/content\"])\" template=\"ATTR([])\" />                </div>\n            </div>\n        </div>\n    </div>\n</section>",
             "calls": [
                 [
                     "get_field",

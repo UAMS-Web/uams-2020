@@ -53,8 +53,10 @@ $template = [
                     <span class="title"><?php echo esc_html(uamswp_field_text($heading)); ?></span>
                 </h2>
             </div>
-            <div class="module-body">
-                <?php echo '<InnerBlocks allowedBlocks="'.esc_attr(uamswp_field_text(wp_json_encode($allowed_blocks))).'" template="'.esc_attr(uamswp_field_text(wp_json_encode($template))).'" />'; ?>
+            <div class="col-12">
+                <div class="module-body">
+                    <?php echo '<InnerBlocks allowedBlocks="'.esc_attr(uamswp_field_text(wp_json_encode($allowed_blocks))).'" template="'.esc_attr(uamswp_field_text(wp_json_encode($template))).'" />'; ?>
+                </div>
             </div>
         </div>
     </div>
