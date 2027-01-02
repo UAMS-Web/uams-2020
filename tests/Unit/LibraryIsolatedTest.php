@@ -83,6 +83,7 @@ final class LibraryIsolatedTest extends TestCase
         when('get_stylesheet_directory')->justReturn($root);
         expect('wp_enqueue_script')->once()->with('theme-editor', 'https://theme.test/assets/js/editor.js', ['wp-blocks', 'wp-dom'], filemtime($root.'/assets/js/editor.js'), true);
         expect('wp_enqueue_script')->once()->with('uamswp-content-transform', 'https://theme.test/assets/js/uams-content-transform.js', ['wp-hooks', 'wp-blocks'], filemtime($root.'/assets/js/uams-content-transform.js'), false);
+        expect('wp_enqueue_script')->once()->with('uamswp-disable-block-visibility', 'https://theme.test/assets/js/disable-block-visibility.js', ['wp-hooks'], filemtime($root.'/assets/js/disable-block-visibility.js'), false);
         uamswp_gutenberg_scripts();
     }
 
